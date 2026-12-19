@@ -46,6 +46,9 @@ jobs:
       - name: Inject graphics
         run: npm run inject-graphics
 
+      - name: Apply optional Traditional Chinese language pack
+        run: node zh-TW-patch/apply-translation.mjs
+
       - name: Build original game
         run: |
           set -o pipefail

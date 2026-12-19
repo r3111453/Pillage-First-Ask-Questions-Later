@@ -194,39 +194,7 @@ jobs:
               text = fixStaticPaths(text);
             }
 
-                      // Fix Vite dynamic CSS and JS preload paths
-            if (ext === '.js' || ext === '.mjs') {
-
-              const relativeBase = base.replace(/^\/+/, '');
-
-              if (relativeBase && text.includes('__vite__mapDeps')) {
-
-                let preloadCount = 0;
-
-                text = text.replace(
-                  /(["'`])assets\/([a-zA-Z0-9_./-]+\.(?:css|js|mjs|wasm|woff2?))\1/g,
-                  (match, quote, asset) => {
-
-                    preloadCount++;
-
-                    return quote +
-                      relativeBase +
-                      'assets/' +
-                      asset +
-                      quote;
-                  }
-                );
-
-                if (preloadCount > 0) {
-                  console.log(
-                    'Fixed Vite preload dependencies:',
-                    path.basename(file),
-                    preloadCount
-                  );
-                }
-              }
-            }
-                      // Fix Vite preload helper base path
+            // Fix Vite preload helper base path
             if (
               ext === '.js' &&
               path.basename(file).startsWith('preload-helper-')

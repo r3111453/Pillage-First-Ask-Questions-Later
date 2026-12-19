@@ -51,23 +51,177 @@ jobs:
       - name: Inject graphics
         run: npm run inject-graphics
 
+      - name: Configure GitHub Pages paths
+        env:
+          PAGES_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+
+          const prefix = (process.env.PAGES_PATH || '')
+            .replace(/\/+$/, '');
+
+          const base = prefix + '/';
+
+          console.log('GitHub Pages base:', base);
+
+          function replaceRequired(text, from, to) {
+            if (!text.includes(from)) {
+              throw new Error('Missing configuration: ' + from);
+            }
+            return text.replace(from, to);
+          }
+
+          const viteFile = 'apps/web/vite.config.ts';
+
+          let vite = fs.readFileSync(viteFile, 'utf8');
+
+          vite = replaceRequired(
+            vite,
+            'const viteConfig = defineViteConfig({',
+            `const viteConfig = defineViteConfig({
+            base: ${JSON.stringify(base)},`
+          );
+
+          vite = replaceRequired(
+            vite,
+            "id: '/',",
+            `id: '${base}',`
+          );
+
+          vite = replaceRequired(
+            vite,
+            "start_url: '/game-worlds',",
+            `start_url: '${base}game-worlds',`
+          );
+
+          vite = replaceRequired(
+            vite,
+            "scope: '/',",
+            `scope: '${base}',`
+          );
+
+          vite = vite.replaceAll(
+            'src: `/favicon/',
+            'src: `' + base + 'favicon/'
+          );
+
+          vite = replaceRequired(
+            vite,
+            "url.pathname === '/game-worlds'",
+            `url.pathname === '${base}game-worlds'`
+          );
+
+          vite = replaceRequired(
+            vite,
+            "fallbackURL: '/game-worlds/index.html'",
+            `fallbackURL: '${base}game-worlds/index.html'`
+          );
+
+          vite = replaceRequired(
+            vite,
+            "fallbackURL: '/__spa-fallback.html'",
+            `fallbackURL: '${base}__spa-fallback.html'`
+          );
+
+          vite = replaceRequired(
+            vite,
+            String.raw`/^\/(?:game|game-worlds)(?:\/|$)/u.test(url.pathname)`,
+            `(url.pathname.startsWith('${base}game/') ||
+              url.pathname === '${base}game' ||
+              url.pathname === '${base}game-worlds' ||
+              url.pathname.startsWith('${base}game-worlds/'))`
+          );
+
+          fs.writeFileSync(viteFile, vite);
+
+          const routerFile =
+            'apps/web/react-router.config.ts';
+
+          let router = fs.readFileSync(routerFile, 'utf8');
+
+          router = replaceRequired(
+            router,
+            'const reactRouterConfig: Config = {',
+            `const reactRouterConfig: Config = {
+            basename: ${JSON.stringify(prefix || '/')},
+            routeDiscovery: { mode: 'initial' },`
+          );
+
+          fs.writeFileSync(routerFile, router);
+
+          console.log('Vite configuration updated');
+          console.log('React Router configuration updated');
+          console.log('PWA configuration updated');
+          NODE
+
       - name: Build game
         run: npm run build --workspace=@pillage-first/web
 
       - name: Prepare GitHub Pages
+        env:
+          PAGES_PATH: ${{ steps.pages.outputs.base_path }}
         run: |
           cd apps/web/build/client
 
-          test -f index.html
-
           touch .nojekyll
 
-          if [ ! -f 404.html ]; then
+          if [ ! -f index.html ]; then
+            echo "Missing index.html"
+            find . -name index.html | head -30
+            exit 1
+          fi
+
+          if [ -f __spa-fallback.html ]; then
+            cp __spa-fallback.html 404.html
+          else
             cp index.html 404.html
           fi
 
           echo "Build completed"
+          echo "Pages path: $PAGES_PATH"
           ls -lah
+
+      - name: Check generated website
+        env:
+          PAGES_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+
+          const root = 'apps/web/build/client';
+          const html = fs.readFileSync(
+            root + '/index.html',
+            'utf8'
+          );
+
+          const prefix = (process.env.PAGES_PATH || '')
+            .replace(/\/+$/, '');
+
+          const expected = prefix + '/game-worlds/create';
+
+          console.log('Expected create world URL:', expected);
+
+          if (html.includes('href="' + expected + '"')) {
+            console.log('Create world link OK');
+          } else {
+            console.warn('Create world link needs inspection');
+          }
+
+          const links = html.match(
+            /(?:href|src)="\/[^"]*"/g
+          ) || [];
+
+          const unresolved = links.filter(
+            link => !link.includes('="' + prefix + '/')
+              && !link.includes('="//')
+          );
+
+          console.log(
+            'Remaining root paths:',
+            [...new Set(unresolved)].slice(0, 50)
+          );
+          NODE
 
       - name: Upload website
         uses: actions/upload-pages-artifact@v4

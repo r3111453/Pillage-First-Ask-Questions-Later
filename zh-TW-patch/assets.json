@@ -1423,7 +1423,8 @@
     "bootsSlot": "靴子",
     "horseSlot": "馬匹",
     "consumableSlot": "消耗品",
-    "heroRevivalDuration": "英雄復活時間"
+    "heroRevivalDuration": "英雄復活時間",
+    "silver": "白銀"
   },
   "REPORTS": {
     "SIEGE": {

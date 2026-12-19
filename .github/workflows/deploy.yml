@@ -195,6 +195,20 @@ jobs:
             }
 
             if (ext === '.html') {
+                        // GitHub Pages React Router basename
+              const routerPatch = `
+                <script>
+                  if (window.__reactRouterContext) {
+                    window.__reactRouterContext.basename =
+                      ${JSON.stringify(prefix || '/')};
+                  }
+                </script>
+              `;
+
+              text = text.replace(
+                '</body>',
+                routerPatch + '</body>'
+              );
               text = text.replace(
                 /href=(["'])\/(?!\/)(game-worlds|game|latest-updates|self-hosting|get-involved|frequently-asked-questions|not-found|design-system)(?=[/?#"' ])/g,
                 (match, quote, route) =>

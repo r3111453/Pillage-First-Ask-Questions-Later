@@ -226,6 +226,32 @@ jobs:
                 }
               }
             }
+                      // Fix Vite preload helper base path
+            if (
+              ext === '.js' &&
+              path.basename(file).startsWith('preload-helper-')
+            ) {
+              const before = text;
+
+              text = text.replace(
+                /return\s*`\/`\s*\+/g,
+                'return`' + base + '`+'
+              );
+
+              if (text === before) {
+                throw new Error(
+                  'Unable to patch Vite preload helper: ' +
+                  path.basename(file)
+                );
+              }
+
+              console.log(
+                'Fixed Vite preload helper:',
+                path.basename(file),
+                'Base:',
+                base
+              );
+            }
             if (ext === '.html') {
                         // GitHub Pages React Router basename
               const routerPatch = `

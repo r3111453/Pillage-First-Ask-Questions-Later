@@ -60,6 +60,9 @@ jobs:
       - name: Apply optional Traditional Chinese language pack
         run: node zh-TW-patch/apply-translation.mjs
 
+      - name: Prepare independent SEO metadata
+        run: node seo-patch/apply-seo.mjs --prepare
+
       - name: Build original game
         run: |
           set -o pipefail

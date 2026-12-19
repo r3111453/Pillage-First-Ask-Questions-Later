@@ -46,6 +46,17 @@ jobs:
       - name: Inject graphics
         run: npm run inject-graphics
 
+      - name: Audit Traditional Chinese translations
+        run: node zh-TW-patch/check-translations.mjs
+
+      - name: Upload translation audit report
+        if: always() && hashFiles('translation-audit-report/*') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: translation-audit-report
+          path: translation-audit-report/
+          retention-days: 30
+
       - name: Apply optional Traditional Chinese language pack
         run: node zh-TW-patch/apply-translation.mjs
 

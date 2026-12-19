@@ -31,11 +31,6 @@ jobs:
       - name: Install npm
         run: npm install -g npm@12.2.3
 
-      - name: Show versions
-        run: |
-          node --version
-          npm --version
-
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         id: pages
@@ -51,176 +46,251 @@ jobs:
       - name: Inject graphics
         run: npm run inject-graphics
 
-      - name: Configure GitHub Pages paths
+      - name: Build original game
+        run: |
+          set -o pipefail
+          npm run build --workspace=@pillage-first/web \
+            2>&1 | tee build.log
+
+      - name: Save build error log
+        if: failure() && hashFiles('build.log') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-error-log
+          path: build.log
+          retention-days: 3
+
+      - name: Fix GitHub Pages static paths
         env:
           PAGES_PATH: ${{ steps.pages.outputs.base_path }}
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
+          import path from 'node:path';
+
+          const root = 'apps/web/build/client';
 
           const prefix = (process.env.PAGES_PATH || '')
             .replace(/\/+$/, '');
 
           const base = prefix + '/';
 
-          console.log('GitHub Pages base:', base);
+          console.log('Website base:', base);
 
-          function replaceRequired(text, from, to) {
-            if (!text.includes(from)) {
-              throw new Error('Missing configuration: ' + from);
+          if (!fs.existsSync(path.join(root, 'index.html'))) {
+            throw new Error('Missing index.html');
+          }
+
+          const files = [];
+
+          function scan(dir) {
+            for (const entry of fs.readdirSync(dir, {
+              withFileTypes: true
+            })) {
+              const file = path.join(dir, entry.name);
+
+              if (entry.isDirectory()) {
+                scan(file);
+              } else if (entry.isFile()) {
+                files.push(file);
+              }
             }
-            return text.replace(from, to);
           }
 
-          const viteFile = 'apps/web/vite.config.ts';
+          scan(root);
 
-          let vite = fs.readFileSync(viteFile, 'utf8');
+          const publicDirs = new Set();
+          const publicFiles = new Set();
 
-          vite = replaceRequired(
-            vite,
-            'const viteConfig = defineViteConfig({',
-            `const viteConfig = defineViteConfig({
-            base: ${JSON.stringify(base)},`
-          );
-
-          vite = replaceRequired(
-            vite,
-            "id: '/',",
-            `id: '${base}',`
-          );
-
-          vite = replaceRequired(
-            vite,
-            "start_url: '/game-worlds',",
-            `start_url: '${base}game-worlds',`
-          );
-
-          vite = replaceRequired(
-            vite,
-            "scope: '/',",
-            `scope: '${base}',`
-          );
-
-          vite = vite.replaceAll(
-            'src: `/favicon/',
-            'src: `' + base + 'favicon/'
-          );
-
-          vite = replaceRequired(
-            vite,
-            "url.pathname === '/game-worlds'",
-            `url.pathname === '${base}game-worlds'`
-          );
-
-          vite = replaceRequired(
-            vite,
-            "fallbackURL: '/game-worlds/index.html'",
-            `fallbackURL: '${base}game-worlds/index.html'`
-          );
-
-          vite = replaceRequired(
-            vite,
-            "fallbackURL: '/__spa-fallback.html'",
-            `fallbackURL: '${base}__spa-fallback.html'`
-          );
-
-          vite = replaceRequired(
-            vite,
-            String.raw`/^\/(?:game|game-worlds)(?:\/|$)/u.test(url.pathname)`,
-            `(url.pathname.startsWith('${base}game/') ||
-              url.pathname === '${base}game' ||
-              url.pathname === '${base}game-worlds' ||
-              url.pathname.startsWith('${base}game-worlds/'))`
-          );
-
-          fs.writeFileSync(viteFile, vite);
-
-          const routerFile =
-            'apps/web/react-router.config.ts';
-
-          let router = fs.readFileSync(routerFile, 'utf8');
-
-          router = replaceRequired(
-            router,
-            'const reactRouterConfig: Config = {',
-            `const reactRouterConfig: Config = {
-            basename: ${JSON.stringify(prefix || '/')},
-            routeDiscovery: { mode: 'initial' },`
-          );
-
-          fs.writeFileSync(routerFile, router);
-
-          console.log('Vite configuration updated');
-          console.log('React Router configuration updated');
-          console.log('PWA configuration updated');
-          NODE
-
-      - name: Build game
-        run: npm run build --workspace=@pillage-first/web
-
-      - name: Prepare GitHub Pages
-        env:
-          PAGES_PATH: ${{ steps.pages.outputs.base_path }}
-        run: |
-          cd apps/web/build/client
-
-          touch .nojekyll
-
-          if [ ! -f index.html ]; then
-            echo "Missing index.html"
-            find . -name index.html | head -30
-            exit 1
-          fi
-
-          if [ -f __spa-fallback.html ]; then
-            cp __spa-fallback.html 404.html
-          else
-            cp index.html 404.html
-          fi
-
-          echo "Build completed"
-          echo "Pages path: $PAGES_PATH"
-          ls -lah
-
-      - name: Check generated website
-        env:
-          PAGES_PATH: ${{ steps.pages.outputs.base_path }}
-        run: |
-          node --input-type=module <<'NODE'
-          import fs from 'node:fs';
-
-          const root = 'apps/web/build/client';
-          const html = fs.readFileSync(
-            root + '/index.html',
-            'utf8'
-          );
-
-          const prefix = (process.env.PAGES_PATH || '')
-            .replace(/\/+$/, '');
-
-          const expected = prefix + '/game-worlds/create';
-
-          console.log('Expected create world URL:', expected);
-
-          if (html.includes('href="' + expected + '"')) {
-            console.log('Create world link OK');
-          } else {
-            console.warn('Create world link needs inspection');
+          for (const entry of fs.readdirSync(root, {
+            withFileTypes: true
+          })) {
+            if (entry.isDirectory()) {
+              if (![
+                'game',
+                'game-worlds',
+                'latest-updates',
+                'self-hosting',
+                'get-involved',
+                'frequently-asked-questions',
+                'not-found',
+                'design-system'
+              ].includes(entry.name)) {
+                publicDirs.add(entry.name);
+              }
+            } else if (
+              /\.(svg|png|jpg|jpeg|avif|webp|ico|gif|woff2?|wasm|webmanifest|mp3|ogg|wav)$/i
+                .test(entry.name)
+            ) {
+              publicFiles.add(entry.name);
+            }
           }
 
-          const links = html.match(
-            /(?:href|src)="\/[^"]*"/g
-          ) || [];
+          console.log('Static directories:', [...publicDirs]);
+          console.log('Static files:', [...publicFiles]);
 
-          const unresolved = links.filter(
-            link => !link.includes('="' + prefix + '/')
-              && !link.includes('="//')
+          let changed = 0;
+          let replacements = 0;
+
+          function fixStaticPaths(text) {
+            return text.replace(
+              /(["'`(\s=,])\/(?!\/)([a-zA-Z0-9_.-]+)(?=[/?#"'`)\s,]|$)/g,
+              (match, before, name) => {
+                if (
+                  publicDirs.has(name) ||
+                  publicFiles.has(name)
+                ) {
+                  replacements++;
+                  return before + base + name;
+                }
+
+                return match;
+              }
+            );
+          }
+
+          for (const file of files) {
+            const ext = path.extname(file).toLowerCase();
+
+            if (![
+              '.html',
+              '.css',
+              '.js',
+              '.mjs',
+              '.webmanifest'
+            ].includes(ext)) {
+              continue;
+            }
+
+            if (
+              path.basename(file) === 'sw.js' ||
+              path.basename(file).startsWith('workbox-')
+            ) {
+              continue;
+            }
+
+            const original = fs.readFileSync(file, 'utf8');
+            let text = original;
+
+            if (ext === '.webmanifest') {
+              const manifest = JSON.parse(original);
+
+              manifest.id = base;
+              manifest.scope = base;
+              manifest.start_url = base + 'game-worlds/';
+
+              for (const icon of manifest.icons || []) {
+                if (
+                  icon.src?.startsWith('/') &&
+                  !icon.src.startsWith('//') &&
+                  !icon.src.startsWith(base)
+                ) {
+                  icon.src = prefix + icon.src;
+                }
+              }
+
+              text = JSON.stringify(manifest);
+            } else {
+              text = fixStaticPaths(text);
+            }
+
+            if (ext === '.html') {
+              text = text.replace(
+                /href=(["'])\/(?!\/)(game-worlds|game|latest-updates|self-hosting|get-involved|frequently-asked-questions|not-found|design-system)(?=[/?#"' ])/g,
+                (match, quote, route) =>
+                  'href=' + quote + base + route
+              );
+
+              text = text.replaceAll(
+                'href="/"',
+                'href="' + base + '"'
+              );
+            }
+
+            if (text !== original) {
+              fs.writeFileSync(file, text);
+              changed++;
+            }
+          }
+
+          console.log('Modified files:', changed);
+          console.log('Static URL replacements:', replacements);
+
+          const indexFile = path.join(root, 'index.html');
+          const index = fs.readFileSync(indexFile, 'utf8');
+
+          const checks = [
+            '/assets/',
+            '/landing/',
+            '/favicon/',
+            '/graphic-packs/',
+            '/pillage-first-logo-horizontal.svg'
+          ];
+
+          for (const target of checks) {
+            const remaining = [
+              'src="' + target,
+              'href="' + target,
+              'srcset="' + target
+            ].some(item => index.includes(item));
+
+            if (remaining) {
+              throw new Error(
+                'Unfixed homepage asset: ' + target
+              );
+            }
+          }
+
+          const localAssets = [
+            ...index.matchAll(
+              /(?:src|href)="([^"]+)"/g
+            )
+          ];
+
+          const missing = new Set();
+
+          for (const match of localAssets) {
+            const url = match[1];
+
+            if (!url.startsWith(base)) continue;
+
+            const relative = url
+              .slice(base.length)
+              .split(/[?#]/)[0];
+
+            if (
+              !/\.(css|js|svg|avif|png|webp|jpg|ico|woff2?)$/i
+                .test(relative)
+            ) {
+              continue;
+            }
+
+            if (!fs.existsSync(path.join(root, relative))) {
+              missing.add(relative);
+            }
+          }
+
+          if (missing.size) {
+            console.error('Missing assets:', [...missing]);
+            throw new Error('Homepage asset validation failed');
+          }
+
+          fs.writeFileSync(
+            path.join(root, '.nojekyll'),
+            ''
           );
 
-          console.log(
-            'Remaining root paths:',
-            [...new Set(unresolved)].slice(0, 50)
+          const fallback = path.join(
+            root,
+            '__spa-fallback.html'
           );
+
+          fs.copyFileSync(
+            fs.existsSync(fallback) ? fallback : indexFile,
+            path.join(root, '404.html')
+          );
+
+          console.log('Static asset validation completed');
           NODE
 
       - name: Upload website

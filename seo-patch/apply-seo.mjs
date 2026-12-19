@@ -14,8 +14,10 @@ if(process.argv[2]==='--prepare') {
   if(files.length!==1) throw new Error('Expected one page-metadata.tsx');
   const file=files[0]; let s=fs.readFileSync(file,'utf8');
   const old='  const canonicalUrl = `${siteOrigin}${pathname}`;';
-  const replacement=`  const canonicalUrl = ${JSON.stringify(url.slice(0,-1))} + pathname;
-  if (pathname === '/') {
+  const replacement=`  const seoBase = ${JSON.stringify(url.slice(0,-1))};
+  const seoPath = (pathname || '/').replace(/^\\/Pillage-First-Ask-Questions-Later(?=\\/|$)/, '') || '/';
+  const canonicalUrl = seoBase + (seoPath.startsWith('/') ? seoPath : '/' + seoPath);
+  if (seoPath === '/') {
     title = ${JSON.stringify(title)};
     description = ${JSON.stringify(description)};
   }`;
@@ -31,7 +33,7 @@ if(process.argv[2]==='--prepare') {
   if(!head) throw new Error('Missing homepage head');
   const tags=[...head.matchAll(/<(?:meta|link)\b[^>]*>/gi)].map(m=>Object.fromEntries([...m[0].matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].map(a=>[a[1].toLowerCase(),a[2]??a[3]])));
   const decode=s=>s?.replace(/&amp;|&#38;|&#x26;/gi,'&');
-  function check(key,name,field,value){const found=tags.filter(a=>a[key]===name);if(found.length!==1||decode(found[0][field])!==value)throw new Error('SEO validation failed: '+name);}
+  function check(key,name,field,value){const found=tags.filter(a=>a[key]===name);if(found.length!==1||decode(found[0][field])!==value)throw new Error('SEO validation failed: '+name+'; expected '+JSON.stringify(value)+'; actual '+JSON.stringify(found.map(a=>a[field])));}
   check('rel','canonical','href',url);
   for(const [key,name,value] of [['name','description',description],['name','twitter:title',title],['name','twitter:description',description],['name','twitter:url',url],['property','og:title',title],['property','og:description',description],['property','og:url',url]])check(key,name,'content',value);
   const titles=[...head.matchAll(/<title>([\s\S]*?)<\/title>/gi)];

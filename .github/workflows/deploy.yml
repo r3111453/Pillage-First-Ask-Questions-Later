@@ -336,6 +336,9 @@ jobs:
           console.log('Static asset validation completed');
           NODE
 
+      - name: Apply independent SEO patch
+        run: node seo-patch/apply-seo.mjs
+
       - name: Upload website
         uses: actions/upload-pages-artifact@v4
         with:

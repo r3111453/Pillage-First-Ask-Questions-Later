@@ -15,96 +15,49 @@ const title = 'Pillage First! Ask Questions Later! | English & 繁體中文';
 
 const description = 'A free, open-source, Travian-inspired browser strategy game. Play in English or Traditional Chinese (Taiwan). 免費開源網頁策略遊戲，支援英文與繁體中文。';
 
-const tags = [];
-
-const esc = s => s
-  .replaceAll('&', '&amp;')
-  .replaceAll('"', '&quot;')
-  .replaceAll('<', '&lt;')
-  .replaceAll('>', '&gt;');
-
+const esc = s => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const attrs = tag => Object.fromEntries(
   [...tag.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)]
-    .map(m => [
-      m[1].toLowerCase(),
-      m[2] ?? m[3] ?? m[4]
-    ])
+    .map(m => [m[1].toLowerCase(), m[2] ?? m[3] ?? m[4]])
 );
-
-const head = html.match(
-  /<head\b[^>]*>([\s\S]*?)<\/head\s*>/i
-)?.[1] ?? '';
-
-const metas = [...head.matchAll(/<meta\b[^>]*>/gi)]
-  .map(m => attrs(m[0]));
-
-function meta(key, name, value) {
-  if (!metas.some(
-    a => a[key]?.toLowerCase() === name.toLowerCase()
-  )) {
-    tags.push(
-      `<meta ${key}="${name}" content="${esc(value)}">`
-    );
-  } else {
-    console.log('Preserved existing:', name);
+const headPattern = /(<head\b[^>]*>)([\s\S]*?)(<\/head\s*>)/i;
+if (!headPattern.test(html)) throw new Error('Missing homepage head');
+html = html.replace(headPattern, (_, opening, head, closing) => {
+  function upsert(pattern, matches, replacement) {
+    let found = false;
+    head = head.replace(pattern, tag => {
+      if (!matches(tag)) return tag;
+      if (found) return '';
+      found = true;
+      return replacement;
+    });
+    if (!found) head += '\n' + replacement;
   }
-}
-
-// Website title
-if (!/<title\b[^>]*>/i.test(head)) {
-  tags.push(`<title>${esc(title)}</title>`);
-}
-
-// SEO description
-meta('name', 'description', description);
-
-// Open Graph
-meta('property', 'og:title', title);
-meta('property', 'og:description', description);
-meta('property', 'og:type', 'website');
-meta('property', 'og:url', url);
-
-// Twitter Card
-meta('name', 'twitter:card', 'summary');
-meta('name', 'twitter:title', title);
-meta('name', 'twitter:description', description);
-
-// Canonical URL
-const canonical = [...head.matchAll(/<link\b[^>]*>/gi)]
-  .map(m => attrs(m[0]))
-  .find(a =>
-    a.rel?.toLowerCase().split(/\s+/).includes('canonical')
-  );
-
-if (!canonical) {
-  tags.push(`<link rel="canonical" href="${url}">`);
-} else if (canonical.href !== url) {
-  console.warn(
-    'Existing canonical differs; preserved for manual review:',
-    canonical.href
-  );
-}
-
-// Check existing noindex
-if (metas.some(a =>
-  a.name?.toLowerCase() === 'robots' &&
-  /noindex/i.test(a.content ?? '')
-)) {
-  console.warn(
-    'Existing noindex preserved; review before indexing.'
-  );
-}
-
-// Apply SEO tags to generated homepage
-if (tags.length) {
-  fs.writeFileSync(
-    file,
-    html.replace(
-      /<\/head\s*>/i,
-      tags.join('\n') + '\n</head>'
-    )
-  );
-}
+  function meta(key, name, value) {
+    upsert(/<meta\b[^>]*>/gi, tag => attrs(tag)[key]?.toLowerCase() === name,
+      `<meta ${key}="${name}" content="${esc(value)}"/>`);
+  }
+  upsert(/<title\b[^>]*>[\s\S]*?<\/title\s*>/gi, () => true, `<title>${esc(title)}</title>`);
+  upsert(/<link\b[^>]*>/gi, tag => attrs(tag).rel?.toLowerCase().split(/\s+/).includes('canonical'),
+    `<link rel="canonical" href="${esc(url)}"/>`);
+  meta('name', 'description', description);
+  meta('property', 'og:title', title);
+  meta('property', 'og:description', description);
+  meta('property', 'og:url', url);
+  meta('name', 'twitter:title', title);
+  meta('name', 'twitter:description', description);
+  meta('name', 'twitter:url', url);
+  for (const [key, name, value] of [['property','og:type','website'], ['name','twitter:card','summary']]) {
+    if (![...head.matchAll(/<meta\b[^>]*>/gi)].some(m => attrs(m[0])[key]?.toLowerCase() === name)) meta(key, name, value);
+  }
+  if ([...head.matchAll(/<meta\b[^>]*>/gi)].some(m => {
+    const a = attrs(m[0]);
+    return ['robots','googlebot'].includes(a.name?.toLowerCase()) && /\bnoindex\b/i.test(a.content ?? '');
+  })) console.warn('Existing noindex preserved; review before indexing.');
+  return opening + head + closing;
+});
+fs.writeFileSync(file, html);
+console.log('Homepage SEO updated:', url);
 
 // Deploy sitemap
 fs.copyFileSync(
@@ -148,4 +101,4 @@ if (fs.existsSync(path.join(root, verificationFile))) {
   );
 }
 
-console.log('SEO complete; added', tags.length, 'tags.');
+console.log('SEO complete.');

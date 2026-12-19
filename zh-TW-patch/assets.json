@@ -1,0 +1,1469 @@
+{
+  "UNITS": {
+    "HERO": {
+      "NAME": "英雄",
+      "NAME_other": "英雄",
+      "DESCRIPTION": "英雄是一種特殊部隊，可像其他部隊般使用，並依種族擁有特殊能力，也能隨等級提供額外加成。",
+      "USAGE": ""
+    },
+    "LEGIONNAIRE": {
+      "NAME": "羅馬軍團兵",
+      "NAME_other": "羅馬軍團兵",
+      "DESCRIPTION": "羅馬帝國的基本多用途步兵，經過全面訓練，攻守兼備，但難以達到專業兵種的水準。",
+      "USAGE": "軍團兵是羅馬軍隊的基礎兵種，訓練成本高於日耳曼族及高盧族的初始兵種，但防禦大幅優於棍棒兵，攻擊遠勝方陣兵。擅長抵禦騎兵，尤其適合搭配禁衛軍。可用於增援及支援反擊。"
+    },
+    "PRAETORIAN": {
+      "NAME": "禁衛軍",
+      "NAME_other": "禁衛軍",
+      "DESCRIPTION": "禁衛軍是皇帝的護衛，誓死保護皇帝。因專精防禦，攻擊能力較弱。",
+      "USAGE": "羅馬族的防禦步兵。在 Travian 中，每單位小麥消耗提供 65 點步兵防禦及合計 100 點防禦，名列前茅。相比高盧方陣兵，每單位小麥的防禦較高，但訓練較貴且偏重步兵防禦。適合駐守及搭配其他防禦兵種。"
+    },
+    "IMPERIAN": {
+      "NAME": "帝國兵",
+      "NAME_other": "帝國兵",
+      "DESCRIPTION": "羅馬帝國的頂尖攻擊步兵，快速強悍，是防守方的夢魘，但訓練成本高且耗時。",
+      "USAGE": "羅馬族最強攻擊步兵，速度、力量及護甲優於其他種族的同類兵種，但防禦較弱且昂貴、訓練緩慢，是羅馬攻擊部隊的核心。"
+    },
+    "ROMAN_SCOUT": {
+      "NAME": "羅馬偵察騎兵",
+      "NAME_other": "羅馬偵察騎兵",
+      "DESCRIPTION": "乘著快馬偵察敵村，蒐集情報而不參與戰鬥。",
+      "USAGE": "用於蒐集敵村部隊數量及防禦情報，是規劃攻擊及評估敵方實力的重要兵種。"
+    },
+    "EQUITES_IMPERATORIS": {
+      "NAME": "帝國騎兵",
+      "NAME_other": "帝國騎兵",
+      "DESCRIPTION": "羅馬標準騎兵兼具速度與力量，適合掠奪及戰鬥。",
+      "USAGE": "比其他羅馬軍事兵種更快，運載量高，擅長掠奪。小麥消耗較高，可建造馬匹飲水槽改善。對騎兵防禦普通，並非最佳防守兵種。"
+    },
+    "EQUITES_CAESARIS": {
+      "NAME": "凱撒騎兵",
+      "NAME_other": "凱撒騎兵",
+      "DESCRIPTION": "羅馬重裝騎兵，護甲厚重、攻擊力強，但維持成本高。",
+      "USAGE": "強大但速度較慢，需要大量小麥，運載量不及帝國騎兵。能適度抵禦其他騎兵，主要用於進攻。不少羅馬軍隊都會編入此兵種。"
+    },
+    "ROMAN_RAM": {
+      "NAME": "羅馬衝撞車",
+      "NAME_other": "羅馬衝撞車",
+      "DESCRIPTION": "用於突破敵方城牆，讓步兵及騎兵進入設防村莊。",
+      "USAGE": "衝撞車可在一般攻擊中摧毀敵方城牆，掠奪時不會發揮作用。能降低敵牆提供的防禦加成，使後續攻擊更有效。"
+    },
+    "ROMAN_CATAPULT": {
+      "NAME": "羅馬投石車",
+      "NAME_other": "羅馬投石車",
+      "DESCRIPTION": "用於遠距離摧毀敵方建築及防禦工事的攻城器械。",
+      "USAGE": "可指定攻擊敵村建築，破壞基礎設施，包括資源田、軍事建築或防禦設施。"
+    },
+    "ROMAN_CHIEF": {
+      "NAME": "元老",
+      "NAME_other": "元老",
+      "DESCRIPTION": "具說服力的領袖，可勸說敵村加入帝國，降低其忠誠度。",
+      "USAGE": "用於降低敵村忠誠度以利征服，等同日耳曼首領及高盧酋長。"
+    },
+    "ROMAN_SETTLER": {
+      "NAME": "羅馬拓荒者",
+      "NAME_other": "羅馬拓荒者",
+      "DESCRIPTION": "負責建立新村莊，擴大帝國領土與影響力。",
+      "USAGE": "拓荒者攜帶建立新村莊所需資源，以拓展領土。"
+    },
+    "CLUBSWINGER": {
+      "NAME": "棍棒兵",
+      "NAME_other": "棍棒兵",
+      "DESCRIPTION": "日耳曼族標準步兵，以好戰及早期掠奪能力聞名。",
+      "USAGE": "又稱狼牙棒兵，是 Travian 中成本最低的兵種，也是日耳曼基礎步兵。防禦較弱，尤其不擅長對抗騎兵。可攜帶多達 60 資源，低廉訓練成本使少數成功掠奪即可回本，適合早期進攻。"
+    },
+    "SPEARMAN": {
+      "NAME": "長矛兵",
+      "NAME_other": "長矛兵",
+      "DESCRIPTION": "日耳曼族防禦兵種，特別擅長抵禦騎兵攻擊。",
+      "USAGE": "日耳曼族最佳防禦兵種之一，對騎兵防禦出色且成本效益高。但攻擊力低，應搭配其他步兵防禦兵種以提高防禦效益。"
+    },
+    "AXEMAN": {
+      "NAME": "斧頭兵",
+      "NAME_other": "斧頭兵",
+      "DESCRIPTION": "善於近身戰鬥的日耳曼強力攻擊兵種。",
+      "USAGE": "日耳曼族主要攻擊步兵，攻擊力高但防禦不足，適合進攻。"
+    },
+    "TEUTONIC_SCOUT": {
+      "NAME": "日耳曼偵察兵",
+      "NAME_other": "日耳曼偵察兵",
+      "DESCRIPTION": "負責蒐集敵村情報，功能類似羅馬與高盧偵察兵。",
+      "USAGE": "可探查敵村部隊數量及防禦狀況，是規劃攻擊的重要兵種。"
+    },
+    "PALADIN": {
+      "NAME": "聖騎士",
+      "NAME_other": "聖騎士",
+      "DESCRIPTION": "日耳曼騎兵，防禦能力強，尤其擅長抵禦步兵。",
+      "USAGE": "擅長步兵防禦，速度比步兵快，可快速應對防禦需求，進攻表現較弱。"
+    },
+    "TEUTONIC_KNIGHT": {
+      "NAME": "日耳曼騎士",
+      "NAME_other": "日耳曼騎士",
+      "DESCRIPTION": "攻擊力強大的日耳曼精銳騎兵。",
+      "USAGE": "日耳曼最強兵種，攻擊力高但速度是遊戲中最慢的騎兵。成本效益良好，且比部分其他種族精銳兵種訓練得更快。"
+    },
+    "TEUTONIC_RAM": {
+      "NAME": "日耳曼衝撞車",
+      "NAME_other": "日耳曼衝撞車",
+      "DESCRIPTION": "用於突破敵方城牆的攻城器械。",
+      "USAGE": "在攻擊部隊中加入衝撞車可大幅削弱敵牆防禦加成，提升後續攻擊效益。"
+    },
+    "TEUTONIC_CATAPULT": {
+      "NAME": "日耳曼投石車",
+      "NAME_other": "日耳曼投石車",
+      "DESCRIPTION": "用於遠距離瞄準並摧毀敵方建築。",
+      "USAGE": "可攻擊特定建築，破壞敵村資源田、軍事建築與防禦設施。"
+    },
+    "TEUTONIC_CHIEF": {
+      "NAME": "首領",
+      "NAME_other": "首領",
+      "DESCRIPTION": "擅長說服敵村加入勢力的日耳曼領袖。",
+      "USAGE": "降低敵村忠誠度以利征服，等同羅馬元老及高盧酋長。"
+    },
+    "TEUTONIC_SETTLER": {
+      "NAME": "日耳曼拓荒者",
+      "NAME_other": "日耳曼拓荒者",
+      "DESCRIPTION": "建立新村莊並拓展領土。",
+      "USAGE": "攜帶建立新聚落所需資源，以擴張勢力。"
+    },
+    "PHALANX": {
+      "NAME": "方陣兵",
+      "NAME_other": "方陣兵",
+      "DESCRIPTION": "高盧族基礎步兵，以防禦能力聞名。",
+      "USAGE": "高盧族最便宜的基礎兵種，無須研究，主要用於防禦。力量及速度不突出，但許多人認為其每單位資源的防禦效益極佳，步兵及騎兵防禦平衡。適合駐守及提前部署。行軍較慢，可搭配德魯伊騎兵快速增援。自 Travian 3.5 起運載容量提高，也可用於早期步兵掠奪。"
+    },
+    "SWORDSMAN": {
+      "NAME": "劍士",
+      "NAME_other": "劍士",
+      "DESCRIPTION": "經近戰訓練的高盧攻擊步兵。",
+      "USAGE": "高盧族核心攻擊兵種，成本低、訓練快及攻擊力不錯，但防禦與速度較弱。缺乏援軍時不宜暴露於容易遭攻擊的位置。"
+    },
+    "GAUL_SCOUT": {
+      "NAME": "高盧斥候",
+      "NAME_other": "高盧斥候",
+      "DESCRIPTION": "擅長蒐集敵方位置情報的偵察兵。",
+      "USAGE": ""
+    },
+    "THEUTATES_THUNDER": {
+      "NAME": "雷霆騎兵",
+      "NAME_other": "雷霆騎兵",
+      "DESCRIPTION": "快速且強大的高盧騎兵，運載量高，擅長掠奪，防禦表現普通。",
+      "USAGE": "遊戲中速度最快的騎兵。依原說明，競技場升滿時可達 57 格／小時，從地圖任一位置前往另一處少於 11 小時，相較帝國騎兵的 42 格／小時、近 15 小時，後者約多耗時 27%。"
+    },
+    "DRUIDRIDER": {
+      "NAME": "德魯伊騎兵",
+      "NAME_other": "德魯伊騎兵",
+      "DESCRIPTION": "擁有強大防禦能力的高盧騎兵，尤其擅長對抗步兵。",
+      "USAGE": "高盧最擅長步兵防禦的兵種，但騎兵防禦普通。比方陣兵快速，適合緊急增援。若未知位置可能遭大型步兵部隊突襲，可預備此兵種；若無此風險，在需要的位置預先部署方陣兵更有效率。"
+    },
+    "HAEDUAN": {
+      "NAME": "海頓騎兵",
+      "NAME_other": "海頓騎兵",
+      "DESCRIPTION": "擅長進攻的高盧精銳騎兵。",
+      "USAGE": "高盧最強的騎兵防禦及攻擊兵種，行軍速度快（每小時 13 格），每小時消耗 3 小麥，維持成本較高。"
+    },
+    "GAUL_RAM": {
+      "NAME": "高盧衝撞車",
+      "NAME_other": "高盧衝撞車",
+      "DESCRIPTION": "用於突破敵方防禦工事的攻城器械。",
+      "USAGE": ""
+    },
+    "GAUL_CATAPULT": {
+      "NAME": "高盧投石車",
+      "NAME_other": "高盧投石車",
+      "DESCRIPTION": "用於遠距離摧毀敵方建築。",
+      "USAGE": ""
+    },
+    "GAUL_CHIEF": {
+      "NAME": "酋長",
+      "NAME_other": "酋長",
+      "DESCRIPTION": "擅長說服敵村加入己方勢力的高盧領袖。",
+      "USAGE": ""
+    },
+    "GAUL_SETTLER": {
+      "NAME": "高盧拓荒者",
+      "NAME_other": "高盧拓荒者",
+      "DESCRIPTION": "負責建立新村莊並拓展領土。",
+      "USAGE": ""
+    },
+    "MERCENARY": {
+      "NAME": "傭兵",
+      "NAME_other": "傭兵",
+      "DESCRIPTION": "攻防皆具備一定水準，但不特別專精某種戰鬥形式，且訓練成本適中。",
+      "USAGE": ""
+    },
+    "BOWMAN": {
+      "NAME": "弓箭手",
+      "NAME_other": "弓箭手",
+      "DESCRIPTION": "適合大規模攻擊，喜愛站在前線，防禦能力卻相當薄弱。",
+      "USAGE": ""
+    },
+    "HUN_SCOUT": {
+      "NAME": "匈奴斥候",
+      "NAME_other": "匈奴斥候",
+      "DESCRIPTION": "行動迅速的偵察兵，能探知敵村的軍事與經濟機密並回報。",
+      "USAGE": ""
+    },
+    "STEPPE_RIDER": {
+      "NAME": "草原騎兵",
+      "NAME_other": "草原騎兵",
+      "DESCRIPTION": "優秀的攻擊騎兵，訓練速度比多數騎兵更快，但防禦戰表現很弱。",
+      "USAGE": ""
+    },
+    "MARKSMAN": {
+      "NAME": "神射騎兵",
+      "NAME_other": "神射騎兵",
+      "DESCRIPTION": "全面的騎兵兵種，有不錯的攻擊力，也是匈奴族唯一擅長防禦的士兵。",
+      "USAGE": ""
+    },
+    "MARAUDER": {
+      "NAME": "劫掠騎兵",
+      "NAME_other": "劫掠騎兵",
+      "DESCRIPTION": "強大的騎兵，攻擊力出色、速度驚人，能迅速突破大多數防禦。",
+      "USAGE": ""
+    },
+    "HUN_RAM": {
+      "NAME": "匈奴衝撞車",
+      "NAME_other": "匈奴衝撞車",
+      "DESCRIPTION": "重型支援器械，用於破壞敵方城牆，提高步兵與騎兵突破防禦工事的機率。",
+      "USAGE": ""
+    },
+    "HUN_CATAPULT": {
+      "NAME": "匈奴投石車",
+      "NAME_other": "匈奴投石車",
+      "DESCRIPTION": "優秀的遠距離器械，可摧毀敵村資源田及建築。但缺乏護衛時幾乎沒有防守能力，務必派遣部隊護衛。",
+      "USAGE": ""
+    },
+    "HUN_CHIEF": {
+      "NAME": "匈奴首領",
+      "NAME_other": "匈奴首領",
+      "DESCRIPTION": "以致命的身心競技擊敗所有挑戰者而取得地位，如今只會為征服而離開家鄉。",
+      "USAGE": ""
+    },
+    "HUN_SETTLER": {
+      "NAME": "匈奴拓荒者",
+      "NAME_other": "匈奴拓荒者",
+      "DESCRIPTION": "勇敢的村民經長期訓練後離開村莊，以你的名義建立新村莊。",
+      "USAGE": ""
+    },
+    "SLAVE_MILITIA": {
+      "NAME": "奴隸民兵",
+      "NAME_other": "奴隸民兵",
+      "DESCRIPTION": "遊戲內最便宜且訓練時間最短的兵種，可快速建立防禦，但戰鬥力較其他防禦部隊弱。",
+      "USAGE": ""
+    },
+    "ASH_WARDEN": {
+      "NAME": "灰燼守衛",
+      "NAME_other": "灰燼守衛",
+      "DESCRIPTION": "戰力扎實的標準防禦步兵，對抗其他步兵尤為出色，也具備不容忽視的騎兵防禦。",
+      "USAGE": ""
+    },
+    "KHOPESH_WARRIOR": {
+      "NAME": "彎刀戰士",
+      "NAME_other": "彎刀戰士",
+      "DESCRIPTION": "具備強大攻擊力，且擅長抵禦步兵的精銳士兵。",
+      "USAGE": ""
+    },
+    "EGYPTIAN_SCOUT": {
+      "NAME": "索普杜斥候",
+      "NAME_other": "索普杜斥候",
+      "DESCRIPTION": "深入未知地區偵查與計算敵軍數量，也能仔細檢視敵村並找出弱點。",
+      "USAGE": ""
+    },
+    "ANHUR_GUARD": {
+      "NAME": "安赫爾守衛",
+      "NAME_other": "安赫爾守衛",
+      "DESCRIPTION": "擅長壓制進攻步兵的防禦騎兵，攻擊及騎兵防禦適中，也是埃及僅次於索普杜斥候的高速兵種。",
+      "USAGE": ""
+    },
+    "RESHEPH_CHARIOT": {
+      "NAME": "雷謝夫戰車",
+      "NAME_other": "雷謝夫戰車",
+      "DESCRIPTION": "攻防全面，具備強大攻擊力與穩固步兵防禦，尤其擅長抵禦騎兵，但訓練費用與小麥消耗都很高。",
+      "USAGE": ""
+    },
+    "EGYPTIAN_RAM": {
+      "NAME": "埃及衝撞車",
+      "NAME_other": "埃及衝撞車",
+      "DESCRIPTION": "步騎兵的重型支援器械，可摧毀敵牆並提高突破防禦工事的機會。",
+      "USAGE": ""
+    },
+    "EGYPTIAN_CATAPULT": {
+      "NAME": "埃及投石車",
+      "NAME_other": "埃及投石車",
+      "DESCRIPTION": "用於遠距離摧毀敵村資源田及建築，缺乏護衛時幾乎沒有防守能力。",
+      "USAGE": ""
+    },
+    "EGYPTIAN_CHIEF": {
+      "NAME": "埃及總督",
+      "NAME_other": "埃及總督",
+      "DESCRIPTION": "埃及族行政領袖，負責談判投降條件，憑藉魅力說服敵民加入帝國。",
+      "USAGE": ""
+    },
+    "EGYPTIAN_SETTLER": {
+      "NAME": "埃及拓荒者",
+      "NAME_other": "埃及拓荒者",
+      "DESCRIPTION": "勇敢的村民經長期訓練後離開村莊，以你的名義建立新村莊。",
+      "USAGE": ""
+    },
+    "HOPLITE": {
+      "NAME": "希臘重裝步兵",
+      "NAME_other": "希臘重裝步兵",
+      "DESCRIPTION": "希臘城邦常見的兵種，經全面體能及軍事訓練，攻擊普通、運載力高，步兵與騎兵防禦均衡，但訓練較耗時。",
+      "USAGE": ""
+    },
+    "SPARTAN_SCOUT": {
+      "NAME": "斯巴達哨兵",
+      "NAME_other": "斯巴達哨兵",
+      "DESCRIPTION": "終生探查其他種族的秘密，通常徒步偽裝行動以潛入嚴密防守的地點。優異的訓練使其成為耐久的跑者與防守者，防禦時會並肩作戰至死。",
+      "USAGE": ""
+    },
+    "SHIELDSMAN": {
+      "NAME": "持盾士",
+      "NAME_other": "持盾士",
+      "DESCRIPTION": "從幼年接受精銳防禦訓練，身穿重甲、手持巨盾仍能快速移動，對抗步兵尤其強大，可組成堅固防線。",
+      "USAGE": ""
+    },
+    "TWINSTEEL_THERION": {
+      "NAME": "雙刃猛士",
+      "NAME_other": "雙刃猛士",
+      "DESCRIPTION": "無畏且經驗豐富的攻擊兵，戰吼震懾敵人。雙刃讓他們持續掌握進攻主動權並突破防禦。訓練昂貴耗時，但相當值得。",
+      "USAGE": ""
+    },
+    "ELPIDA_RIDER": {
+      "NAME": "希望騎兵",
+      "NAME_other": "希望騎兵",
+      "DESCRIPTION": "Elpida 意指「希望」，這些勇敢騎兵會迅速馳援遭受攻擊的聚落，擅長抵禦騎兵及步兵，是斯巴達最快的兵種，但攻擊較弱。",
+      "USAGE": ""
+    },
+    "CORINTHIAN_CRUSHER": {
+      "NAME": "科林斯重騎兵",
+      "NAME_other": "科林斯重騎兵",
+      "DESCRIPTION": "斯巴達精銳攻擊騎兵，戴著青銅科林斯頭盔，以強健和紀律聞名。需要空間發揮實力，進攻表現更佳，速度不算最快，但力量足以震懾敵人。",
+      "USAGE": ""
+    },
+    "SPARTAN_RAM": {
+      "NAME": "斯巴達衝撞車",
+      "NAME_other": "斯巴達衝撞車",
+      "DESCRIPTION": "步騎兵的重型支援器械，能摧毀敵牆，提高攻破敵防禦工事的機會。",
+      "USAGE": ""
+    },
+    "SPARTAN_CATAPULT": {
+      "NAME": "斯巴達投石車",
+      "NAME_other": "斯巴達投石車",
+      "DESCRIPTION": "用於遠距離摧毀敵村資源田及建築，幾乎沒有防守能力，須派遣部隊護衛。",
+      "USAGE": ""
+    },
+    "SPARTAN_CHIEF": {
+      "NAME": "監察官",
+      "NAME_other": "監察官",
+      "DESCRIPTION": "正直忠誠、堅強而有禮的領袖，能說服人民採取他們認為正確的行動。每次踏入敵村，皆能降低居民對其主人的忠誠度，直至歸順。",
+      "USAGE": ""
+    },
+    "SPARTAN_SETTLER": {
+      "NAME": "斯巴達拓荒者",
+      "NAME_other": "斯巴達拓荒者",
+      "DESCRIPTION": "勇敢的村民經長期訓練後離開村莊，以你的名義建立新村莊。",
+      "USAGE": ""
+    },
+    "PIKEMAN": {
+      "NAME": "納塔長槍兵",
+      "NAME_other": "納塔長槍兵",
+      "DESCRIPTION": "有對抗進攻騎兵經驗的納塔防禦兵種，長槍是其主要防線。",
+      "USAGE": "納塔族用於村莊防禦的兵種，尤其擅長對抗騎兵。玩家無法訓練或指揮，專由納塔族在領地防禦，尤其是終局時使用。"
+    },
+    "THORNED_WARRIOR": {
+      "NAME": "荊棘戰士",
+      "NAME_other": "荊棘戰士",
+      "DESCRIPTION": "以攻擊能力聞名的兇猛納塔步兵。",
+      "USAGE": "納塔族的攻擊步兵，用於進攻玩家村莊，尤其是終局的世界奇觀。玩家無法訓練或控制。"
+    },
+    "GUARDSMAN": {
+      "NAME": "納塔衛兵",
+      "NAME_other": "納塔衛兵",
+      "DESCRIPTION": "納塔軍隊的可靠防禦者，專精村莊防守。",
+      "USAGE": "主要防禦步兵，駐守納塔村莊抵禦入侵，僅由納塔族控制。"
+    },
+    "NATARIAN_SCOUT": {
+      "NAME": "猛禽",
+      "NAME_other": "猛禽",
+      "DESCRIPTION": "迅速的納塔騎兵，擅長突襲與偵察。",
+      "USAGE": "用於快速突襲及偵察，速度使其突襲能力出色，玩家無法訓練或使用。"
+    },
+    "AXERIDER": {
+      "NAME": "持斧騎兵",
+      "NAME_other": "持斧騎兵",
+      "DESCRIPTION": "納塔精銳騎兵，擁有高攻擊力和戰鬥能力。",
+      "USAGE": "納塔族用於進攻作戰，尤其是攻擊玩家的世界奇觀，玩家無法招募或指揮。"
+    },
+    "NATARIAN_KNIGHT": {
+      "NAME": "納塔騎士",
+      "NAME_other": "納塔騎士",
+      "DESCRIPTION": "重裝騎兵，是納塔軍事策略的重要部隊。",
+      "USAGE": "用於村莊防禦及大型攻擊，尤其是終局事件；僅納塔族可使用。"
+    },
+    "NATARIAN_RAM": {
+      "NAME": "納塔衝撞車",
+      "NAME_other": "納塔衝撞車",
+      "DESCRIPTION": "用於突破敵方防禦工事，替步騎兵清除障礙。",
+      "USAGE": "納塔族於攻擊玩家村莊時使用，尤其是破壞城牆。玩家無法使用。"
+    },
+    "NATARIAN_CATAPULT": {
+      "NAME": "納塔投石車",
+      "NAME_other": "納塔投石車",
+      "DESCRIPTION": "可遠距離摧毀敵方建築的強力攻城器械。",
+      "USAGE": "納塔族於進行攻勢時用於摧毀村莊關鍵建築，例如存有聖物的藏寶庫，玩家無法訓練。"
+    },
+    "NATARIAN_CHIEF": {
+      "NAME": "納塔皇帝",
+      "NAME_other": "納塔皇帝",
+      "DESCRIPTION": "納塔族的領袖，象徵統治權與指揮權。",
+      "USAGE": "雖非戰鬥兵種，卻是納塔傳說與策略的核心人物。玩家無法直接與此兵種互動。"
+    },
+    "NATARIAN_SETTLER": {
+      "NAME": "納塔拓荒者",
+      "NAME_other": "納塔拓荒者",
+      "DESCRIPTION": "建立新納塔村莊以拓展勢力。",
+      "USAGE": "用於在地圖上開拓新區域，玩家無法訓練或使用。"
+    },
+    "RAT": {
+      "NAME": "老鼠",
+      "NAME_other": "老鼠",
+      "DESCRIPTION": "棲息在未佔領綠洲的小型生物，攻防能力極低。",
+      "USAGE": "在 Travian 中是最弱的自然防禦生物，可用獸籠捕獲，主要作為早期防禦或大量佈防。"
+    },
+    "SPIDER": {
+      "NAME": "蜘蛛",
+      "NAME_other": "蜘蛛",
+      "DESCRIPTION": "棲息於未佔領綠洲的蛛形生物，對步兵及騎兵有中等防禦力。",
+      "USAGE": "綠洲的自然守衛，可捕獲以提升村莊防禦，均衡的防禦適合應對多種攻擊。"
+    },
+    "SERPENT": {
+      "NAME": "蛇",
+      "NAME_other": "蛇",
+      "DESCRIPTION": "棲息於未佔領綠洲的爬行動物，步兵與騎兵防禦均衡。",
+      "USAGE": "作為綠洲自然守衛，捕獲後可為村莊提供全面防禦，適合應對不同威脅。"
+    },
+    "BAT": {
+      "NAME": "蝙蝠",
+      "NAME_other": "蝙蝠",
+      "DESCRIPTION": "未佔領綠洲的夜行生物，防禦中等，略擅長抵禦步兵。",
+      "USAGE": "可捕獲以提升村莊防禦，尤其對步兵有效。"
+    },
+    "WILD_BOAR": {
+      "NAME": "野豬",
+      "NAME_other": "野豬",
+      "DESCRIPTION": "未佔領綠洲中的好鬥動物，防禦適中，對步兵尤其有效。",
+      "USAGE": "捕獲野豬可強化村莊防禦，尤其擅長抵禦步兵攻勢。"
+    },
+    "WOLF": {
+      "NAME": "狼",
+      "NAME_other": "狼",
+      "DESCRIPTION": "棲息綠洲的掠食動物，對步兵與騎兵的防禦均衡。",
+      "USAGE": "捕獲後可為村莊提供平衡防禦，應對各種威脅。"
+    },
+    "BEAR": {
+      "NAME": "熊",
+      "NAME_other": "熊",
+      "DESCRIPTION": "未佔領綠洲中的強大動物，具備出色的步兵與騎兵防禦。",
+      "USAGE": "綠洲中強大的自然守衛，捕獲後可憑藉高防禦數值大幅增強村莊防禦。"
+    },
+    "CROCODILE": {
+      "NAME": "鱷魚",
+      "NAME_other": "鱷魚",
+      "DESCRIPTION": "棲息於某些綠洲的強力掠食動物，防禦高，尤其善於抵抗步兵。",
+      "USAGE": "捕獲鱷魚可大幅提升村莊防禦，特別是步兵防禦。"
+    },
+    "TIGER": {
+      "NAME": "老虎",
+      "NAME_other": "老虎",
+      "DESCRIPTION": "棲息於部分綠洲的快速致命動物，步兵與騎兵防禦均衡。",
+      "USAGE": "捕獲後可提供全面強大的防禦支援，應對各類攻擊。"
+    },
+    "ELEPHANT": {
+      "NAME": "大象",
+      "NAME_other": "大象",
+      "DESCRIPTION": "少數綠洲中的稀有而強大的動物，防禦能力相當於 10 至 11 名方陣兵，深受防禦需求玩家喜愛。",
+      "USAGE": "綠洲中最強大的自然守衛，捕獲後憑藉極高防禦數值大幅強化村莊防守，相當稀有珍貴。"
+    }
+  },
+  "BUILDINGS": {
+    "BAKERY": {
+      "NAME": "麵包坊",
+      "NAME_other": "麵包坊",
+      "DESCRIPTION": "麵包坊將麵粉製作成麵包。與磨坊搭配時，小麥產量最多可提高 50%。"
+    },
+    "BRICKYARD": {
+      "NAME": "磚廠",
+      "NAME_other": "磚廠",
+      "DESCRIPTION": "將黏土製成磚塊，依等級最多可提高黏土產量 25%。"
+    },
+    "CLAY_PIT": {
+      "NAME": "黏土坑",
+      "NAME_other": "黏土坑",
+      "DESCRIPTION": "在此生產黏土。提高等級可提升黏土產量。"
+    },
+    "GATHERERS_HUT": {
+      "NAME": "採集者小屋",
+      "NAME_other": "採集者小屋",
+      "DESCRIPTION": "安排採集遠征，空閒部隊可參加並為村莊採集資源。等級越高，能參加遠征的部隊越多。"
+    },
+    "HUNTERS_LODGE": {
+      "NAME": "獵人小屋",
+      "NAME_other": "獵人小屋",
+      "DESCRIPTION": "組織前往附近綠洲的狩獵隊。捕獲的動物會帶回村莊成為援軍。等級越高，可捕獲的動物越強。獵人也可製造讓英雄捕獲動物的陷阱。"
+    },
+    "STONEMASON": {
+      "NAME": "石匠鋪",
+      "NAME_other": "石匠鋪",
+      "DESCRIPTION": "每級石匠鋪提升此村莊建築耐久度 5%。"
+    },
+    "EMBASSY": {
+      "NAME": "大使館",
+      "NAME_other": "大使館",
+      "DESCRIPTION": "處理外交關係，可查看其他勢力資訊、其對你的態度，並改善聲望。"
+    },
+    "TOWN_HALL": {
+      "NAME": "市政廳",
+      "NAME_other": "市政廳",
+      "DESCRIPTION": "村莊的文化中心，可舉辦慶典，並依慶典規模取得文明點數。"
+    },
+    "WHEAT_FIELD": {
+      "NAME": "農田",
+      "NAME_other": "農田",
+      "DESCRIPTION": "在此生產小麥。提高等級可提升小麥產量。"
+    },
+    "GRAIN_MILL": {
+      "NAME": "磨坊",
+      "NAME_other": "磨坊",
+      "DESCRIPTION": "將穀物研磨成麵粉，依等級最多可提高小麥產量 25%。"
+    },
+    "GRANARY": {
+      "NAME": "糧倉",
+      "NAME_other": "糧倉",
+      "DESCRIPTION": "儲存農田生產的小麥。提高等級可擴大容量。一座糧倉升至 20 級後，可再建造其他糧倉或大糧倉。"
+    },
+    "GREAT_GRANARY": {
+      "NAME": "大糧倉",
+      "NAME_other": "大糧倉",
+      "DESCRIPTION": "儲存農田生產的小麥。提高等級可擴大容量。大糧倉可儲存普通糧倉 3 倍的小麥。"
+    },
+    "IRON_FOUNDRY": {
+      "NAME": "煉鐵廠",
+      "NAME_other": "煉鐵廠",
+      "DESCRIPTION": "熔煉鐵礦，依等級最多可提高鐵礦產量 25%。"
+    },
+    "IRON_MINE": {
+      "NAME": "鐵礦場",
+      "NAME_other": "鐵礦場",
+      "DESCRIPTION": "在此生產鐵礦。提高等級可提升鐵礦產量。"
+    },
+    "SAWMILL": {
+      "NAME": "鋸木廠",
+      "NAME_other": "鋸木廠",
+      "DESCRIPTION": "加工伐木場取得的木材，依等級最多可提高木材產量 25%。"
+    },
+    "WAREHOUSE": {
+      "NAME": "倉庫",
+      "NAME_other": "倉庫",
+      "DESCRIPTION": "儲存木材、黏土及鐵礦。提高等級可擴大容量。一座倉庫升至 20 級後，可再建造其他倉庫或大倉庫。"
+    },
+    "GREAT_WAREHOUSE": {
+      "NAME": "大倉庫",
+      "NAME_other": "大倉庫",
+      "DESCRIPTION": "儲存木材、黏土及鐵礦。提高等級可擴大容量。大倉庫可儲存普通倉庫 3 倍的資源。"
+    },
+    "WATERWORKS": {
+      "NAME": "水利設施",
+      "NAME_other": "水利設施",
+      "DESCRIPTION": "調節流向綠洲的水流，有利林木及農作物生長，也可供應礦場人員用水及資源運送。提升所有已佔領綠洲的加成，20 級時使綠洲效果加倍。僅埃及族可建造。"
+    },
+    "WOODCUTTER": {
+      "NAME": "伐木場",
+      "NAME_other": "伐木場",
+      "DESCRIPTION": "在此生產木材。提高等級可提升木材產量。"
+    },
+    "ACADEMY": {
+      "NAME": "學院",
+      "NAME_other": "學院",
+      "DESCRIPTION": "在此研究新兵種並改良現有兵種。提高等級可研究更強的兵種。"
+    },
+    "BARRACKS": {
+      "NAME": "兵營",
+      "NAME_other": "兵營",
+      "DESCRIPTION": "訓練步兵。等級越高，部隊訓練越快。"
+    },
+    "ROMAN_WALL": {
+      "NAME": "羅馬城牆",
+      "NAME_other": "羅馬城牆",
+      "DESCRIPTION": "保護村莊免受敵軍入侵。等級越高，部隊防禦加成越高。僅羅馬族可建造。防禦加成最高，但比高盧木柵牆或日耳曼土牆更容易摧毀。"
+    },
+    "TEUTONIC_WALL": {
+      "NAME": "日耳曼土牆",
+      "NAME_other": "日耳曼土牆",
+      "DESCRIPTION": "保護村莊免受敵軍入侵。等級越高，部隊防禦加成越高。僅日耳曼族可建造。防禦加成最低，但極難摧毀。"
+    },
+    "GREAT_BARRACKS": {
+      "NAME": "大兵營",
+      "NAME_other": "大兵營",
+      "DESCRIPTION": "可同時訓練更多部隊，但訓練成本為原本的 3 倍。"
+    },
+    "GREAT_STABLE": {
+      "NAME": "大馬廄",
+      "NAME_other": "大馬廄",
+      "DESCRIPTION": "可同時訓練更多部隊，但訓練成本為原本的 3 倍。"
+    },
+    "HEROS_MANSION": {
+      "NAME": "英雄宅邸",
+      "NAME_other": "英雄宅邸",
+      "DESCRIPTION": "英雄的住所。建築達到 10、15 及 20 級時，各可使用英雄佔領一座未佔領的綠洲。依綠洲類型獲得對應資源的生產加成。"
+    },
+    "HOSPITAL": {
+      "NAME": "醫院",
+      "NAME_other": "醫院",
+      "DESCRIPTION": "戰鬥後可治療傷兵，使其恢復作戰能力。配合兵營與馬廄的正常訓練可加速軍力恢復。治療資源成本與訓練相同兵種一致，但在相同建築等級下只需一半時間。"
+    },
+    "ASCLEPEION": {
+      "NAME": "阿斯克勒庇俄斯神殿",
+      "NAME_other": "阿斯克勒庇俄斯神殿",
+      "DESCRIPTION": "斯巴達族的醫院，戰鬥後治療傷兵，並將更大比例的合格損失轉為傷兵。治療成本與訓練相同，在相同建築等級下需一半時間。"
+    },
+    "HUN_WALL": {
+      "NAME": "匈奴臨時城牆",
+      "NAME_other": "匈奴臨時城牆",
+      "DESCRIPTION": "保護村莊免受敵軍入侵。等級越高，部隊防禦加成越高。僅匈奴族可建造，其防禦加成低於日耳曼土牆，耐久度與羅馬城牆相近。"
+    },
+    "GAUL_WALL": {
+      "NAME": "高盧木柵牆",
+      "NAME_other": "高盧木柵牆",
+      "DESCRIPTION": "保護村莊免受敵軍入侵。等級越高，部隊防禦加成越高。僅高盧族可建造，防禦加成與耐久度介於日耳曼土牆及羅馬城牆之間。"
+    },
+    "RALLY_POINT": {
+      "NAME": "集結點",
+      "NAME_other": "集結點",
+      "DESCRIPTION": "村莊部隊在此集結，可派遣征服、掠奪或增援其他村莊。當來襲部隊數量少於集結點等級時，可得知來襲兵種。"
+    },
+    "STABLE": {
+      "NAME": "馬廄",
+      "NAME_other": "馬廄",
+      "DESCRIPTION": "訓練騎兵。等級越高，部隊訓練越快。"
+    },
+    "EGYPTIAN_WALL": {
+      "NAME": "埃及石牆",
+      "NAME_other": "埃及石牆",
+      "DESCRIPTION": "保護村莊免受敵軍入侵。等級越高，部隊防禦加成越高。僅埃及族可建造，防禦加成類似高盧木柵牆，耐久度接近日耳曼土牆。"
+    },
+    "TRAPPER": {
+      "NAME": "陷阱製造所",
+      "NAME_other": "陷阱製造所",
+      "DESCRIPTION": "以隱密陷阱保護村莊，可扣留疏忽的敵軍，使其無法再傷害村莊。俘虜無法透過掠奪解救。陷阱主人釋放俘虜時，所有陷阱都會自動修復。僅高盧族可建造。"
+    },
+    "WORKSHOP": {
+      "NAME": "工坊",
+      "NAME_other": "工坊",
+      "DESCRIPTION": "製造投石車、衝撞車等攻城器械。等級越高，製造速度越快。"
+    },
+    "BREWERY": {
+      "NAME": "釀酒廠",
+      "NAME_other": "釀酒廠",
+      "DESCRIPTION": "釀造士兵在慶典期間飲用的蜂蜜酒，使進攻時更勇猛（每級 1%）。但會降低首領的說服力，投石車也只能隨機攻擊。僅日耳曼族可建造。"
+    },
+    "COMMAND_CENTER": {
+      "NAME": "指揮中心",
+      "NAME_other": "指揮中心",
+      "DESCRIPTION": "保護村莊免遭征服，每座村莊可建造一座。可訓練建村與征服所需的部隊，並於 10、15、20 級各提供一個擴張欄位。僅匈奴族可建造。"
+    },
+    "CRANNY": {
+      "NAME": "地窖",
+      "NAME_other": "地窖",
+      "DESCRIPTION": "村莊遭攻擊時隱藏部分資源，使其無法被掠奪。高盧族地窖容量為 1.5 倍，遭日耳曼英雄攻擊時，僅能隱藏正常容量的 80%。"
+    },
+    "HORSE_DRINKING_TROUGH": {
+      "NAME": "馬匹飲水槽",
+      "NAME_other": "馬匹飲水槽",
+      "DESCRIPTION": "照顧馬匹以提升訓練速度，僅羅馬族可建造。"
+    },
+    "MAIN_BUILDING": {
+      "NAME": "主建築",
+      "NAME_other": "主建築",
+      "DESCRIPTION": "村莊的建築師居住於此。等級越高，完成新建築的速度越快。"
+    },
+    "MARKETPLACE": {
+      "NAME": "市場",
+      "NAME_other": "市場",
+      "DESCRIPTION": "與其他玩家交易資源。等級越高，商人同時可運送的資源越多。"
+    },
+    "RESIDENCE": {
+      "NAME": "行宮",
+      "NAME_other": "行宮",
+      "DESCRIPTION": "保護村莊免遭征服。在此可訓練建立新村莊或征服既有村莊的部隊。"
+    },
+    "TREASURY": {
+      "NAME": "藏寶庫",
+      "NAME_other": "藏寶庫",
+      "DESCRIPTION": "存放帝國珍寶。每座藏寶庫同時只能存放一件聖物。小型聖物需要 10 級藏寶庫，大型聖物需要 20 級。"
+    },
+    "TOURNAMENT_SQUARE": {
+      "NAME": "競技場",
+      "NAME_other": "競技場",
+      "DESCRIPTION": "提升部隊耐力。建築等級越高，部隊行軍超過 20 格後的速度越快。"
+    },
+    "TRADE_OFFICE": {
+      "NAME": "貿易所",
+      "NAME_other": "貿易所",
+      "DESCRIPTION": "改善商人的運輸車並配備更強健的馬匹。等級越高，商人的運載量越大。"
+    },
+    "SMITHY": {
+      "NAME": "鐵匠鋪",
+      "NAME_other": "鐵匠鋪",
+      "DESCRIPTION": "在熔爐中強化士兵的武器與護甲。提高等級可打造更好的武器與護甲。"
+    }
+  },
+  "ITEMS": {
+    "COMMON_ARTIFACT_WOOD_PRODUCTION": {
+      "NAME": "古舊木材生產聖物",
+      "NAME_other": "古舊木材生產聖物",
+      "DESCRIPTION": "增加此村莊木材產量 50。"
+    },
+    "COMMON_ARTIFACT_WOOD_PRODUCTION_BONUS": {
+      "NAME": "古舊木材生產加成聖物",
+      "NAME_other": "古舊木材生產加成聖物",
+      "DESCRIPTION": "提升此村莊木材產量 5%。"
+    },
+    "COMMON_ARTIFACT_CLAY_PRODUCTION": {
+      "NAME": "古舊黏土生產聖物",
+      "NAME_other": "古舊黏土生產聖物",
+      "DESCRIPTION": "增加此村莊黏土產量 50。"
+    },
+    "COMMON_ARTIFACT_CLAY_PRODUCTION_BONUS": {
+      "NAME": "古舊黏土生產加成聖物",
+      "NAME_other": "古舊黏土生產加成聖物",
+      "DESCRIPTION": "提升此村莊黏土產量 5%。"
+    },
+    "COMMON_ARTIFACT_IRON_PRODUCTION": {
+      "NAME": "古舊鐵礦生產聖物",
+      "NAME_other": "古舊鐵礦生產聖物",
+      "DESCRIPTION": "增加此村莊鐵礦產量 50。"
+    },
+    "COMMON_ARTIFACT_IRON_PRODUCTION_BONUS": {
+      "NAME": "古舊鐵礦生產加成聖物",
+      "NAME_other": "古舊鐵礦生產加成聖物",
+      "DESCRIPTION": "提升此村莊鐵礦產量 5%。"
+    },
+    "COMMON_ARTIFACT_WHEAT_PRODUCTION": {
+      "NAME": "古舊小麥生產聖物",
+      "NAME_other": "古舊小麥生產聖物",
+      "DESCRIPTION": "增加此村莊小麥產量 50。"
+    },
+    "COMMON_ARTIFACT_WHEAT_PRODUCTION_BONUS": {
+      "NAME": "古舊小麥生產加成聖物",
+      "NAME_other": "古舊小麥生產加成聖物",
+      "DESCRIPTION": "提升此村莊小麥產量 5%。"
+    },
+    "UNCOMMON_ARTIFACT_WOOD_PRODUCTION": {
+      "NAME": "精製木材生產聖物",
+      "NAME_other": "精製木材生產聖物",
+      "DESCRIPTION": "增加此村莊木材產量 100。"
+    },
+    "UNCOMMON_ARTIFACT_WOOD_PRODUCTION_BONUS": {
+      "NAME": "精製木材生產加成聖物",
+      "NAME_other": "精製木材生產加成聖物",
+      "DESCRIPTION": "提升此村莊木材產量 7.5%。"
+    },
+    "UNCOMMON_ARTIFACT_CLAY_PRODUCTION": {
+      "NAME": "精製黏土生產聖物",
+      "NAME_other": "精製黏土生產聖物",
+      "DESCRIPTION": "增加此村莊黏土產量 100。"
+    },
+    "UNCOMMON_ARTIFACT_CLAY_PRODUCTION_BONUS": {
+      "NAME": "精製黏土生產加成聖物",
+      "NAME_other": "精製黏土生產加成聖物",
+      "DESCRIPTION": "提升此村莊黏土產量 7.5%。"
+    },
+    "UNCOMMON_ARTIFACT_IRON_PRODUCTION": {
+      "NAME": "精製鐵礦生產聖物",
+      "NAME_other": "精製鐵礦生產聖物",
+      "DESCRIPTION": "增加此村莊鐵礦產量 100。"
+    },
+    "UNCOMMON_ARTIFACT_IRON_PRODUCTION_BONUS": {
+      "NAME": "精製鐵礦生產加成聖物",
+      "NAME_other": "精製鐵礦生產加成聖物",
+      "DESCRIPTION": "提升此村莊鐵礦產量 7.5%。"
+    },
+    "UNCOMMON_ARTIFACT_WHEAT_PRODUCTION": {
+      "NAME": "精製小麥生產聖物",
+      "NAME_other": "精製小麥生產聖物",
+      "DESCRIPTION": "增加此村莊小麥產量 100。"
+    },
+    "UNCOMMON_ARTIFACT_WHEAT_PRODUCTION_BONUS": {
+      "NAME": "精製小麥生產加成聖物",
+      "NAME_other": "精製小麥生產加成聖物",
+      "DESCRIPTION": "提升此村莊小麥產量 7.5%。"
+    },
+    "RARE_ARTIFACT_WOOD_PRODUCTION": {
+      "NAME": "納塔木材生產聖物",
+      "NAME_other": "納塔木材生產聖物",
+      "DESCRIPTION": "增加此村莊木材產量 150。"
+    },
+    "RARE_ARTIFACT_WOOD_PRODUCTION_BONUS": {
+      "NAME": "納塔木材生產加成聖物",
+      "NAME_other": "納塔木材生產加成聖物",
+      "DESCRIPTION": "提升此村莊木材產量 10%。"
+    },
+    "RARE_ARTIFACT_CLAY_PRODUCTION": {
+      "NAME": "納塔黏土生產聖物",
+      "NAME_other": "納塔黏土生產聖物",
+      "DESCRIPTION": "增加此村莊黏土產量 150。"
+    },
+    "RARE_ARTIFACT_CLAY_PRODUCTION_BONUS": {
+      "NAME": "納塔黏土生產加成聖物",
+      "NAME_other": "納塔黏土生產加成聖物",
+      "DESCRIPTION": "提升此村莊黏土產量 10%。"
+    },
+    "RARE_ARTIFACT_IRON_PRODUCTION": {
+      "NAME": "納塔鐵礦生產聖物",
+      "NAME_other": "納塔鐵礦生產聖物",
+      "DESCRIPTION": "增加此村莊鐵礦產量 150。"
+    },
+    "RARE_ARTIFACT_IRON_PRODUCTION_BONUS": {
+      "NAME": "納塔鐵礦生產加成聖物",
+      "NAME_other": "納塔鐵礦生產加成聖物",
+      "DESCRIPTION": "提升此村莊鐵礦產量 10%。"
+    },
+    "RARE_ARTIFACT_WHEAT_PRODUCTION": {
+      "NAME": "納塔小麥生產聖物",
+      "NAME_other": "納塔小麥生產聖物",
+      "DESCRIPTION": "增加此村莊小麥產量 150。"
+    },
+    "RARE_ARTIFACT_WHEAT_PRODUCTION_BONUS": {
+      "NAME": "納塔小麥生產加成聖物",
+      "NAME_other": "納塔小麥生產加成聖物",
+      "DESCRIPTION": "提升此村莊小麥產量 10%。"
+    },
+    "COMMON_ARTIFACT_BUILD_TIME_REDUCTION": {
+      "NAME": "古舊建設聖物",
+      "NAME_other": "古舊建設聖物",
+      "DESCRIPTION": "縮短此村莊建設時間 10%。"
+    },
+    "UNCOMMON_ARTIFACT_BUILD_TIME_REDUCTION": {
+      "NAME": "精製建設聖物",
+      "NAME_other": "精製建設聖物",
+      "DESCRIPTION": "縮短此村莊建設時間 20%。"
+    },
+    "RARE_ARTIFACT_BUILD_TIME_REDUCTION": {
+      "NAME": "納塔建設聖物",
+      "NAME_other": "納塔建設聖物",
+      "DESCRIPTION": "縮短此村莊建設時間 30%。"
+    },
+    "COMMON_ARTIFACT_CRANNY_CAPACITY": {
+      "NAME": "古舊隱匿聖物",
+      "NAME_other": "古舊隱匿聖物",
+      "DESCRIPTION": "增加此村莊地窖容量 1,000。"
+    },
+    "UNCOMMON_ARTIFACT_CRANNY_CAPACITY": {
+      "NAME": "精製隱匿聖物",
+      "NAME_other": "精製隱匿聖物",
+      "DESCRIPTION": "增加此村莊地窖容量 2,000。"
+    },
+    "RARE_ARTIFACT_CRANNY_CAPACITY": {
+      "NAME": "納塔隱匿聖物",
+      "NAME_other": "納塔隱匿聖物",
+      "DESCRIPTION": "增加此村莊地窖容量 3,000。"
+    },
+    "COMMON_ARTIFACT_TROOP_TRAINING_REDUCTION": {
+      "NAME": "古舊訓練聖物",
+      "NAME_other": "古舊訓練聖物",
+      "DESCRIPTION": "縮短此村莊部隊訓練時間 10%。"
+    },
+    "UNCOMMON_ARTIFACT_TROOP_TRAINING_REDUCTION": {
+      "NAME": "精製訓練聖物",
+      "NAME_other": "精製訓練聖物",
+      "DESCRIPTION": "縮短此村莊部隊訓練時間 20%。"
+    },
+    "RARE_ARTIFACT_TROOP_TRAINING_REDUCTION": {
+      "NAME": "納塔訓練聖物",
+      "NAME_other": "納塔訓練聖物",
+      "DESCRIPTION": "縮短此村莊部隊訓練時間 30%。"
+    },
+    "COMMON_ARTIFACT_REVEALED_INCOMING_TROOPS": {
+      "NAME": "古舊預警聖物",
+      "NAME_other": "古舊預警聖物",
+      "DESCRIPTION": "可偵知來襲攻擊中最多 20 名部隊。"
+    },
+    "UNCOMMON_ARTIFACT_REVEALED_INCOMING_TROOPS": {
+      "NAME": "精製預警聖物",
+      "NAME_other": "精製預警聖物",
+      "DESCRIPTION": "可偵知來襲攻擊中最多 50 名部隊。"
+    },
+    "RARE_ARTIFACT_REVEALED_INCOMING_TROOPS": {
+      "NAME": "納塔預警聖物",
+      "NAME_other": "納塔預警聖物",
+      "DESCRIPTION": "可偵知來襲攻擊中最多 100 名部隊。"
+    },
+    "COMMON_ARTIFACT_MERCHANT_CAPACITY": {
+      "NAME": "古舊運輸聖物",
+      "NAME_other": "古舊運輸聖物",
+      "DESCRIPTION": "增加此村莊商人運載量 10%。"
+    },
+    "UNCOMMON_ARTIFACT_MERCHANT_CAPACITY": {
+      "NAME": "精製運輸聖物",
+      "NAME_other": "精製運輸聖物",
+      "DESCRIPTION": "增加此村莊商人運載量 20%。"
+    },
+    "RARE_ARTIFACT_MERCHANT_CAPACITY": {
+      "NAME": "納塔運輸聖物",
+      "NAME_other": "納塔運輸聖物",
+      "DESCRIPTION": "增加此村莊商人運載量 30%。"
+    },
+    "COMMON_ARTIFACT_UNIT_IMPROVEMENT_DURATION": {
+      "NAME": "古舊鍛造聖物",
+      "NAME_other": "古舊鍛造聖物",
+      "DESCRIPTION": "縮短此村莊鐵匠鋪強化時間 10%。"
+    },
+    "UNCOMMON_ARTIFACT_UNIT_IMPROVEMENT_DURATION": {
+      "NAME": "精製鍛造聖物",
+      "NAME_other": "精製鍛造聖物",
+      "DESCRIPTION": "縮短此村莊鐵匠鋪強化時間 30%。"
+    },
+    "RARE_ARTIFACT_UNIT_IMPROVEMENT_DURATION": {
+      "NAME": "納塔鍛造聖物",
+      "NAME_other": "納塔鍛造聖物",
+      "DESCRIPTION": "縮短此村莊鐵匠鋪強化時間 50%。"
+    },
+    "COMMON_ARTIFACT_UNIT_SPEED": {
+      "NAME": "古舊行軍聖物",
+      "NAME_other": "古舊行軍聖物",
+      "DESCRIPTION": "提升由此村莊出發的部隊速度 5%。"
+    },
+    "COMMON_ARTIFACT_UNIT_SPEED_AFTER_20_FIELDS": {
+      "NAME": "古舊耐力聖物",
+      "NAME_other": "古舊耐力聖物",
+      "DESCRIPTION": "行軍超過 20 格後，提升部隊速度 5%。"
+    },
+    "UNCOMMON_ARTIFACT_UNIT_SPEED": {
+      "NAME": "精製行軍聖物",
+      "NAME_other": "精製行軍聖物",
+      "DESCRIPTION": "提升由此村莊出發的部隊速度 10%。"
+    },
+    "UNCOMMON_ARTIFACT_UNIT_SPEED_AFTER_20_FIELDS": {
+      "NAME": "精製耐力聖物",
+      "NAME_other": "精製耐力聖物",
+      "DESCRIPTION": "行軍超過 20 格後，提升部隊速度 10%。"
+    },
+    "RARE_ARTIFACT_UNIT_SPEED": {
+      "NAME": "納塔行軍聖物",
+      "NAME_other": "納塔行軍聖物",
+      "DESCRIPTION": "提升由此村莊出發的部隊速度 15%。"
+    },
+    "RARE_ARTIFACT_UNIT_SPEED_AFTER_20_FIELDS": {
+      "NAME": "納塔耐力聖物",
+      "NAME_other": "納塔耐力聖物",
+      "DESCRIPTION": "行軍超過 20 格後，提升部隊速度 15%。"
+    },
+    "COMMON_HORSE": {
+      "NAME": "普通馬匹",
+      "NAME_other": "普通馬匹",
+      "DESCRIPTION": "提升英雄速度 7。"
+    },
+    "UNCOMMON_HORSE": {
+      "NAME": "非普通馬匹",
+      "NAME_other": "非普通馬匹",
+      "DESCRIPTION": "提升英雄速度 9。"
+    },
+    "RARE_HORSE": {
+      "NAME": "稀有馬匹",
+      "NAME_other": "稀有馬匹",
+      "DESCRIPTION": "提升英雄速度 11。"
+    },
+    "HEALING_POTION": {
+      "NAME": "治療藥水",
+      "NAME_other": "治療藥水",
+      "DESCRIPTION": "每瓶恢復英雄 1 點生命值。"
+    },
+    "BOOK_OF_WISDOM": {
+      "NAME": "智慧之書",
+      "NAME_other": "智慧之書",
+      "DESCRIPTION": "重置英雄屬性點，以便重新分配。"
+    },
+    "ANIMAL_CAGE": {
+      "NAME": "獸籠",
+      "NAME_other": "獸籠",
+      "DESCRIPTION": "讓英雄捕獲綠洲上的動物。"
+    },
+    "REVIVAL_POTION": {
+      "NAME": "復活藥水",
+      "NAME_other": "復活藥水",
+      "DESCRIPTION": "使死亡的英雄復活。"
+    },
+    "SILVER": {
+      "NAME": "銀幣",
+      "NAME_other": "銀幣",
+      "DESCRIPTION": "英雄拍賣場使用的貨幣。"
+    },
+    "EXPERIENCE_SCROLL": {
+      "NAME": "經驗卷軸",
+      "NAME_other": "經驗卷軸",
+      "DESCRIPTION": "提供英雄 10 點經驗值。"
+    },
+    "ADVENTURE_MAP": {
+      "NAME": "冒險地圖",
+      "NAME_other": "冒險地圖",
+      "DESCRIPTION": "揭示一項新的英雄冒險。"
+    },
+    "LOYALTY_SEAL": {
+      "NAME": "忠誠印章",
+      "NAME_other": "忠誠印章",
+      "DESCRIPTION": "恢復村莊忠誠度。"
+    },
+    "COMMON_BOOTS": {
+      "NAME": "老舊靴子",
+      "NAME_other": "老舊靴子",
+      "DESCRIPTION": "提升英雄速度 3。"
+    },
+    "UNCOMMON_BOOTS": {
+      "NAME": "堅固靴子",
+      "NAME_other": "堅固靴子",
+      "DESCRIPTION": "提升英雄速度 5。"
+    },
+    "RARE_BOOTS": {
+      "NAME": "強化靴子",
+      "NAME_other": "強化靴子",
+      "DESCRIPTION": "提升英雄速度 7。"
+    },
+    "COMMON_HELMET": {
+      "NAME": "老舊頭盔",
+      "NAME_other": "老舊頭盔",
+      "DESCRIPTION": "提升英雄經驗值獲取量 5%。"
+    },
+    "UNCOMMON_HELMET": {
+      "NAME": "堅固頭盔",
+      "NAME_other": "堅固頭盔",
+      "DESCRIPTION": "提升英雄經驗值獲取量 10%。"
+    },
+    "RARE_HELMET": {
+      "NAME": "強化頭盔",
+      "NAME_other": "強化頭盔",
+      "DESCRIPTION": "提升英雄經驗值獲取量 15%。"
+    },
+    "COMMON_LEG_GUARDS": {
+      "NAME": "老舊護腿",
+      "NAME_other": "老舊護腿",
+      "DESCRIPTION": "每天恢復英雄 10 點生命值。"
+    },
+    "UNCOMMON_LEG_GUARDS": {
+      "NAME": "堅固護腿",
+      "NAME_other": "堅固護腿",
+      "DESCRIPTION": "每天恢復英雄 20 點生命值。"
+    },
+    "RARE_LEG_GUARDS": {
+      "NAME": "強化護腿",
+      "NAME_other": "強化護腿",
+      "DESCRIPTION": "每天恢復英雄 30 點生命值。"
+    },
+    "COMMON_LEATHER_BODY_ARMOR": {
+      "NAME": "老舊皮甲",
+      "NAME_other": "老舊皮甲",
+      "DESCRIPTION": "減少英雄受到的傷害 2 點。"
+    },
+    "COMMON_MAIL_BODY_ARMOR": {
+      "NAME": "老舊鎖甲",
+      "NAME_other": "老舊鎖甲",
+      "DESCRIPTION": "提升英雄戰鬥力 75，並減少受到的傷害 1 點。"
+    },
+    "COMMON_PLATE_BODY_ARMOR": {
+      "NAME": "老舊板甲",
+      "NAME_other": "老舊板甲",
+      "DESCRIPTION": "提升英雄戰鬥力 150。"
+    },
+    "UNCOMMON_LEATHER_BODY_ARMOR": {
+      "NAME": "堅固皮甲",
+      "NAME_other": "堅固皮甲",
+      "DESCRIPTION": "減少英雄受到的傷害 4 點。"
+    },
+    "UNCOMMON_MAIL_BODY_ARMOR": {
+      "NAME": "堅固鎖甲",
+      "NAME_other": "堅固鎖甲",
+      "DESCRIPTION": "提升英雄戰鬥力 150，並減少受到的傷害 2 點。"
+    },
+    "UNCOMMON_PLATE_BODY_ARMOR": {
+      "NAME": "堅固板甲",
+      "NAME_other": "堅固板甲",
+      "DESCRIPTION": "提升英雄戰鬥力 300。"
+    },
+    "RARE_LEATHER_BODY_ARMOR": {
+      "NAME": "強化皮甲",
+      "NAME_other": "強化皮甲",
+      "DESCRIPTION": "減少英雄受到的傷害 6 點。"
+    },
+    "RARE_MAIL_BODY_ARMOR": {
+      "NAME": "強化鎖甲",
+      "NAME_other": "強化鎖甲",
+      "DESCRIPTION": "提升英雄戰鬥力 225，並減少受到的傷害 3 點。"
+    },
+    "RARE_PLATE_BODY_ARMOR": {
+      "NAME": "強化板甲",
+      "NAME_other": "強化板甲",
+      "DESCRIPTION": "提升英雄戰鬥力 450。"
+    },
+    "COMMON_SWORD": {
+      "NAME": "老舊劍",
+      "NAME_other": "老舊劍",
+      "DESCRIPTION": "提升英雄戰鬥力 150。"
+    },
+    "COMMON_SHIELD": {
+      "NAME": "老舊盾牌",
+      "NAME_other": "老舊盾牌",
+      "DESCRIPTION": "減少英雄受到的傷害 2 點。"
+    },
+    "UNCOMMON_SWORD": {
+      "NAME": "堅固劍",
+      "NAME_other": "堅固劍",
+      "DESCRIPTION": "提升英雄戰鬥力 300。"
+    },
+    "UNCOMMON_SHIELD": {
+      "NAME": "堅固盾牌",
+      "NAME_other": "堅固盾牌",
+      "DESCRIPTION": "減少英雄受到的傷害 4 點。"
+    },
+    "RARE_SWORD": {
+      "NAME": "強化劍",
+      "NAME_other": "強化劍",
+      "DESCRIPTION": "提升英雄戰鬥力 450。"
+    },
+    "RARE_SHIELD": {
+      "NAME": "強化盾牌",
+      "NAME_other": "強化盾牌",
+      "DESCRIPTION": "減少英雄受到的傷害 6 點。"
+    }
+  },
+  "QUESTS": {
+    "CELEBRATION-COUNT": {
+      "NAME_one": "舉辦 {{count}} 場慶典",
+      "NAME_other": "舉辦 {{count}} 場慶典",
+      "DESCRIPTION_one": "在你的村莊中舉辦 {{count}} 場市政廳慶典。",
+      "DESCRIPTION_other": "在你的村莊中舉辦 {{count}} 場市政廳慶典。",
+      "GROUP": "慶典"
+    },
+    "ADVENTURE-COUNT": {
+      "NAME_one": "{{count}} 次冒險",
+      "NAME_other": "{{count}} 次冒險",
+      "DESCRIPTION_one": "派遣英雄進行 {{count}} 次冒險。",
+      "DESCRIPTION_other": "派遣英雄進行 {{count}} 次冒險。",
+      "GROUP": "冒險"
+    },
+    "QUEUED-TROOP-COUNT": {
+      "NAME": "訓練 {{count}} 名任意兵種",
+      "DESCRIPTION": "開始訓練合計 {{count}} 名任意兵種。",
+      "GROUP": "訓練部隊"
+    },
+    "QUEUED-TROOP-COUNT-BY-ID": {
+      "NAME": "訓練 {{count}} 名 {{asset}}",
+      "DESCRIPTION": "開始訓練合計至少 {{count}} 名 {{asset}}。",
+      "GROUP": "訓練部隊"
+    },
+    "KILL-COUNT": {
+      "NAME": "擊敗 {{count}} 名敵軍",
+      "DESCRIPTION": "在戰鬥中擊敗合計 {{count}} 名敵軍。",
+      "GROUP": "擊敗部隊"
+    },
+    "UNIT-KILL-COUNT": {
+      "NAME": "擊敗 {{count}} 名 {{asset}}",
+      "DESCRIPTION": "在戰鬥中擊敗合計 {{count}} 名敵方 {{asset}}。",
+      "GROUP": "擊敗部隊"
+    },
+    "CAPTURE-ANIMAL-COUNT-BY-ID": {
+      "NAME": "捕獲 {{count}} 隻 {{asset}}",
+      "DESCRIPTION": "透過獵人小屋捕獲合計 {{count}} 隻 {{asset}}。",
+      "GROUP": "捕獲動物"
+    },
+    "CAPTURE-ANIMAL-KIND-COUNT": {
+      "NAME": "每種動物各捕獲一隻",
+      "DESCRIPTION": "透過獵人小屋捕獲每種動物至少一隻。",
+      "GROUP": "捕獲動物"
+    },
+    "GATHERED-RESOURCE-COUNT": {
+      "NAME": "採集 {{count}} 資源",
+      "DESCRIPTION": "透過採集者小屋的遠征採集合計 {{count}} 資源。",
+      "GROUP": "採集資源"
+    },
+    "ONE-OF": {
+      "NAME": "{{asset}} 升至等級 {{count}}",
+      "DESCRIPTION": "將 {{asset}} 升至等級 {{count}}。",
+      "GROUP": "{{asset}}"
+    },
+    "EVERY": {
+      "NAME": "所有 {{asset}} 升至等級 {{count}}",
+      "DESCRIPTION": "將所有 {{asset}} 升至等級 {{count}}。",
+      "GROUP": "所有 {{asset}}"
+    }
+  },
+  "TRIBES": {
+    "ROMANS": "羅馬族",
+    "TEUTONS": "日耳曼族",
+    "GAULS": "高盧族",
+    "HUNS": "匈奴族",
+    "EGYPTIANS": "埃及族",
+    "SPARTANS": "斯巴達族",
+    "NATARS": "納塔族",
+    "NATURE": "自然生物"
+  },
+  "REPUTATIONS": {
+    "ECSTATIC": "欣喜",
+    "HONORED": "尊榮",
+    "RESPECTED": "尊敬",
+    "FRIENDLY": "友善",
+    "NEUTRAL": "中立",
+    "UNFRIENDLY": "不友善",
+    "HOSTILE": "敵對",
+    "HATED": "憎恨"
+  },
+  "FACTIONS": {
+    "PLAYER": "/",
+    "NPC1": "NPC 勢力 1",
+    "NPC2": "NPC 勢力 2",
+    "NPC3": "NPC 勢力 3",
+    "NPC4": "NPC 勢力 4",
+    "NPC5": "NPC 勢力 5",
+    "NPC6": "NPC 勢力 6",
+    "NPC7": "NPC 勢力 7",
+    "NPC8": "NPC 勢力 8"
+  },
+  "RESOURCES": {
+    "WOOD": "木材",
+    "CLAY": "黏土",
+    "IRON": "鐵礦",
+    "WHEAT": "小麥"
+  },
+  "ICONS": {
+    "missingIcon": "缺少圖示",
+    "archived": "已封存",
+    "wood": "木材",
+    "clay": "黏土",
+    "iron": "鐵礦",
+    "wheat": "小麥",
+    "woodWheat": "木材與小麥",
+    "clayWheat": "黏土與小麥",
+    "ironWheat": "鐵礦與小麥",
+    "woodWood": "木材與木材",
+    "clayClay": "黏土與黏土",
+    "ironIron": "鐵礦與鐵礦",
+    "wheatWheat": "小麥與小麥",
+    "mapFiltersToggle": "地圖篩選",
+    "mapMagnificationIncrease": "放大",
+    "mapMagnificationDecrease": "縮小",
+    "mapReputationToggle": "切換聲望",
+    "mapOasisIconsToggle": "切換綠洲圖示",
+    "mapTroopMovementsToggle": "切換部隊移動",
+    "mapWheatFieldIconToggle": "切換農田圖示",
+    "mapTileTooltipToggle": "切換地塊提示",
+    "attackerNoLoss": "攻擊方（無損失）",
+    "attackerSomeLoss": "攻擊方（部分損失）",
+    "attackerFullLoss": "攻擊方（全滅）",
+    "defenderNoLoss": "防守方（無損失）",
+    "defenderSomeLoss": "防守方（部分損失）",
+    "defenderFullLoss": "防守方（全滅）",
+    "scoutAttackerNoLoss": "偵察攻擊方（無損失）",
+    "scoutAttackerSomeLoss": "偵察攻擊方（部分損失）",
+    "scoutAttackerFullLoss": "偵察攻擊方（全滅）",
+    "scoutDefenderNoLoss": "偵察防守方（無損失）",
+    "scoutDefenderSomeLoss": "偵察防守方（部分損失）",
+    "scoutDefenderFullLoss": "偵察防守方（全滅）",
+    "outgoingMerchantsArrived": "出程商人已抵達",
+    "incomingMerchantsArrived": "來程商人已抵達",
+    "heroAdventure": "英雄冒險",
+    "troopMovement": "部隊移動",
+    "unitResearched": "兵種研究完成",
+    "unitImproved": "兵種強化完成",
+    "villageFounded": "村莊已建立",
+    "scheduledConstructionCancelled": "已取消排程建設",
+    "mapMarker": "地圖標記",
+    "mapMarkerAttack": "攻擊標記",
+    "mapMarkerDefence": "防禦標記",
+    "mapMarkerScout": "偵察標記",
+    "mapMarkerResources": "資源標記",
+    "mapMarkerSettlement": "拓荒標記",
+    "mapMarkerDanger": "危險標記",
+    "mapMarkerTreasure": "寶藏標記",
+    "culturePoints": "文明點數",
+    "troopLosses": "部隊損失",
+    "troopsHospitalized": "住院部隊",
+    "troopsImprisoned": "被俘部隊",
+    "populationCropConsumption": "人口小麥消耗",
+    "troopsCropConsumption": "部隊小麥消耗",
+    "warehouseCapacity": "倉庫容量",
+    "granaryCapacity": "糧倉容量",
+    "buildingDuration": "建設時間",
+    "infantryDefence": "步兵防禦",
+    "cavalryDefence": "騎兵防禦",
+    "population": "人口",
+    "attack": "攻擊",
+    "defence": "防禦",
+    "defenceBonus": "防禦加成",
+    "buildingDurability": "建築耐久度",
+    "residenceTrainingDuration": "行宮訓練時間",
+    "barracksTrainingDuration": "兵營訓練時間",
+    "greatBarracksTrainingDuration": "大兵營訓練時間",
+    "stableTrainingDuration": "馬廄訓練時間",
+    "greatStableTrainingDuration": "大馬廄訓練時間",
+    "workshopTrainingDuration": "工坊生產時間",
+    "hospitalTrainingDuration": "醫院治療時間",
+    "unitSpeed": "部隊速度",
+    "unitCarryCapacity": "部隊運載量",
+    "unitWheatConsumption": "部隊小麥消耗",
+    "trapperCapacity": "陷阱容量",
+    "merchantCapacity": "商人運載量",
+    "woodProduction": "木材產量",
+    "clayProduction": "黏土產量",
+    "ironProduction": "鐵礦產量",
+    "wheatProduction": "小麥產量",
+    "unitImprovementDuration": "兵種強化時間",
+    "unitResearchDuration": "兵種研究時間",
+    "crannyCapacity": "地窖容量",
+    "revealedIncomingTroopsAmount": "可偵知的來襲部隊數量",
+    "merchantAmount": "商人數量",
+    "unitSpeedAfter20Fields": "超過 20 格後的部隊速度",
+    "hero": "英雄",
+    "legionnaire": "羅馬軍團兵",
+    "praetorian": "禁衛軍",
+    "imperian": "帝國兵",
+    "romanScout": "羅馬偵察騎兵",
+    "equitesImperatoris": "帝國騎兵",
+    "equitesCaesaris": "凱撒騎兵",
+    "romanRam": "羅馬衝撞車",
+    "romanCatapult": "羅馬投石車",
+    "romanChief": "元老",
+    "romanSettler": "羅馬拓荒者",
+    "phalanx": "方陣兵",
+    "swordsman": "劍士",
+    "gaulScout": "高盧斥候",
+    "theutatesThunder": "雷霆騎兵",
+    "druidrider": "德魯伊騎兵",
+    "haeduan": "海頓騎兵",
+    "gaulRam": "高盧衝撞車",
+    "gaulCatapult": "高盧投石車",
+    "gaulChief": "酋長",
+    "gaulSettler": "高盧拓荒者",
+    "clubswinger": "棍棒兵",
+    "spearman": "長矛兵",
+    "axeman": "斧頭兵",
+    "teutonicScout": "日耳曼偵察兵",
+    "paladin": "聖騎士",
+    "teutonicKnight": "日耳曼騎士",
+    "teutonicRam": "日耳曼衝撞車",
+    "teutonicCatapult": "日耳曼投石車",
+    "teutonicChief": "首領",
+    "teutonicSettler": "日耳曼拓荒者",
+    "slaveMilitia": "奴隸民兵",
+    "ashWarden": "灰燼守衛",
+    "khopeshWarrior": "彎刀戰士",
+    "egyptianScout": "索普杜斥候",
+    "anhurGuard": "安赫爾守衛",
+    "reshephChariot": "雷謝夫戰車",
+    "egyptianRam": "埃及衝撞車",
+    "egyptianCatapult": "埃及投石車",
+    "egyptianChief": "埃及總督",
+    "egyptianSettler": "埃及拓荒者",
+    "mercenary": "傭兵",
+    "bowman": "弓箭手",
+    "hunScout": "匈奴斥候",
+    "steppeRider": "草原騎兵",
+    "marksman": "神射騎兵",
+    "marauder": "劫掠騎兵",
+    "hunRam": "匈奴衝撞車",
+    "hunCatapult": "匈奴投石車",
+    "hunChief": "匈奴首領",
+    "hunSettler": "匈奴拓荒者",
+    "hoplite": "希臘重裝步兵",
+    "shieldsman": "持盾士",
+    "twinsteelTherion": "雙刃猛士",
+    "spartanScout": "斯巴達哨兵",
+    "elpidaRider": "希望騎兵",
+    "corinthianCrusher": "科林斯重騎兵",
+    "spartanRam": "斯巴達衝撞車",
+    "spartanCatapult": "斯巴達投石車",
+    "spartanChief": "監察官",
+    "spartanSettler": "斯巴達拓荒者",
+    "pikeman": "納塔長槍兵",
+    "thornedWarrior": "荊棘戰士",
+    "guardsman": "納塔衛兵",
+    "axerider": "持斧騎兵",
+    "natarianScout": "猛禽",
+    "natarianKnight": "納塔騎士",
+    "natarianRam": "納塔衝撞車",
+    "natarianCatapult": "納塔投石車",
+    "natarianChief": "納塔皇帝",
+    "natarianSettler": "納塔拓荒者",
+    "rat": "老鼠",
+    "spider": "蜘蛛",
+    "serpent": "蛇",
+    "bat": "蝙蝠",
+    "wildBoar": "野豬",
+    "wolf": "狼",
+    "bear": "熊",
+    "crocodile": "鱷魚",
+    "tiger": "老虎",
+    "elephant": "大象",
+    "deploymentOutgoing": "部署（出程）",
+    "deploymentIncoming": "部署（來程）",
+    "offensiveMovementOutgoing": "攻勢移動（出程）",
+    "offensiveMovementIncoming": "攻勢移動（來程）",
+    "adventure": "冒險",
+    "huntingParty": "狩獵隊",
+    "gatheringExpedition": "採集遠征",
+    "gatheringTrip": "採集行程",
+    "positiveChange": "增加",
+    "negativeChange": "減少",
+    "merchantSpeed": "商人速度",
+    "findNewVillage": "建立新村莊",
+    "cancel": "取消",
+    "headSlot": "頭部",
+    "torsoSlot": "身體",
+    "armSlot": "手臂",
+    "legsSlot": "腿部",
+    "bootsSlot": "靴子",
+    "horseSlot": "馬匹",
+    "consumableSlot": "消耗品",
+    "heroRevivalDuration": "英雄復活時間"
+  },
+  "REPORTS": {
+    "SIEGE": {
+      "TARGETING": {
+        "selected": "指定目標",
+        "random": "隨機目標",
+        "brewery": "釀酒廠效果使目標隨機化",
+        "confusion": "混亂聖物使目標隨機化",
+        "fallback": "指定目標無法使用"
+      },
+      "FAILURE_REASONS": {
+        "insufficient-power": "攻城威力不足",
+        "no-surviving-siege": "沒有存活的攻城器械",
+        "raid": "掠奪時攻城器械不會發動攻擊",
+        "target-missing": "已無符合條件的建築"
+      },
+      "OUTCOMES": {
+        "damaged": "{{buildingName}} 受損，從等級 {{before}} 降至 {{after}}",
+        "destroyed": "{{buildingName}} 已被摧毀",
+        "undamaged": "保持等級 {{level}}，未受損",
+        "not-fired": "攻城器械未發動攻擊",
+        "no-target": "沒有可用目標"
+      }
+    },
+    "SCHEDULED_CONSTRUCTION_CANCELLATION_REASONS": {
+      "missing-resources": "資源不足",
+      "missing-requirements": "未滿足建築條件"
+    },
+    "CONQUEST_FAILURE_REASONS": {
+      "no-surviving-administrator": "沒有存活的行政官。",
+      "defenders-survived": "防守部隊仍存活。",
+      "administration-building-present": "行政建築尚未摧毀。",
+      "target-is-capital": "目標為首都。",
+      "target-is-last-village": "目標為玩家最後一座村莊。",
+      "insufficient-culture-points": "文明點數不足。",
+      "no-free-expansion-slot": "沒有空閒擴張欄位。",
+      "loyalty-not-zero": "忠誠度尚未降至零。",
+      "no-surviving-hero": "英雄未存活。",
+      "out-of-range": "綠洲超出可佔領範圍。",
+      "no-free-oasis-slot": "沒有空閒綠洲欄位。"
+    }
+  }
+}

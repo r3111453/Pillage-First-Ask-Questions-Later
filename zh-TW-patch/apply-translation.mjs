@@ -211,30 +211,48 @@ const HomeTraditionalChineseNotice = () => {
     }
   };
 
-  if (language !== 'en-US' && language !== 'en') return null;
+  const showLanguageOption = language === 'en-US' || language === 'en';
+  if (!showLanguageOption && language !== 'zh-TW') return null;
 
   return (
     <aside
       lang="zh-Hant-TW"
-      aria-label="繁體中文語言設定"
+      aria-label="繁體中文語言設定與自願贊助"
       className="mx-auto max-w-7xl px-2 pb-2 lg:pb-8"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border bg-card px-3 py-2">
-        <span className="text-sm font-medium">本遊戲支援繁體中文（台灣）</span>
-        <Button
-          type="button"
-          size="sm"
-          variant="outline"
-          disabled={switching}
-          onClick={() => { void switchToTraditionalChinese(); }}
-        >
-          {switching ? '切換中…' : '切換至繁體中文'}
-        </Button>
-        {failed && (
-          <p role="alert" className="w-full text-sm text-destructive">
-            無法切換語言，請稍後再試。
-          </p>
+      <div className="flex flex-col gap-2 rounded-md border border-border bg-card px-3 py-2">
+        {showLanguageOption && (
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-sm font-medium">本遊戲支援繁體中文（台灣）</span>
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              disabled={switching}
+              onClick={() => { void switchToTraditionalChinese(); }}
+            >
+              {switching ? '切換中…' : '切換至繁體中文'}
+            </Button>
+            {failed && (
+              <p role="alert" className="w-full text-sm text-destructive">
+                無法切換語言，請稍後再試。
+              </p>
+            )}
+          </div>
         )}
+        <p className="text-sm text-muted-foreground">
+          <a
+            href="https://r3111453.github.io/Pillage-First-Ask-Questions-Later/donate.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-4 hover:text-foreground"
+            aria-label="自願贊助繁中翻譯與網站維護（於新分頁開啟）"
+          >
+            {showLanguageOption
+              ? '♡ 支持繁中翻譯與網站維護（自願贊助）'
+              : '♡ 喜歡繁中翻譯？歡迎自願贊助，支持持續翻譯與網站維護。'}
+          </a>
+        </p>
       </div>
     </aside>
   );

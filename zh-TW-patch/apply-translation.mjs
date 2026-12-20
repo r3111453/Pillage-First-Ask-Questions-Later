@@ -159,6 +159,101 @@ if (!device.includes('zh-TW language pack locale scope')) {
 }
 stage(deviceFile, device);
 
+// Add a homepage-only opt-in notice. Keep it independent from the game routes,
+// the translation dictionaries, and SEO. No additional locale loads on mount.
+const homepageFile = path.join(appRoot, '(public)/(index)/page.tsx');
+const homepageMarker = 'zh-TW homepage language notice';
+try {
+  let homepage = read(homepageFile);
+  if (!homepage.includes(homepageMarker)) {
+    homepage = replaceOne(homepage, "import { use } from 'react';",
+      "import { use, useState, useSyncExternalStore } from 'react';", 'homepage React import');
+    homepage = replaceOne(homepage, "import Landing from './mdx/landing.mdx';",
+      `import { i18n as homepageI18n } from 'app/localization/i18n';
+import { loadAppTranslations } from 'app/localization/loaders/app';
+import { LOCALE_COOKIE_NAME, setCookie } from 'app/utils/device';
+import Landing from './mdx/landing.mdx';`, 'homepage translation imports');
+    homepage = replaceOne(homepage, 'const HomePage = () => {',
+      `// zh-TW homepage language notice
+const subscribeToHomepageLanguage = (notify: () => void) => {
+  homepageI18n.on('languageChanged', notify);
+  return () => {
+    homepageI18n.off('languageChanged', notify);
+  };
+};
+
+const getHomepageLanguage = () => homepageI18n.language;
+const getHomepageServerLanguage = () => 'en-US';
+
+const HomeTraditionalChineseNotice = () => {
+  const language = useSyncExternalStore(
+    subscribeToHomepageLanguage,
+    getHomepageLanguage,
+    getHomepageServerLanguage,
+  );
+  const [switching, setSwitching] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  const switchToTraditionalChinese = async () => {
+    if (switching) return;
+    setSwitching(true);
+    setFailed(false);
+    try {
+      await loadAppTranslations('en-US');
+      await loadAppTranslations('zh-TW');
+      await setCookie(LOCALE_COOKIE_NAME, 'zh-TW');
+      await homepageI18n.changeLanguage('zh-TW');
+    } catch (error) {
+      console.warn('Could not change selected language:', error);
+      setFailed(true);
+    } finally {
+      setSwitching(false);
+    }
+  };
+
+  if (language !== 'en-US' && language !== 'en') return null;
+
+  return (
+    <aside
+      lang="zh-Hant-TW"
+      aria-label="繁體中文語言設定"
+      className="mx-auto max-w-7xl px-2 pb-2 lg:pb-8"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border bg-card px-3 py-2">
+        <span className="text-sm font-medium">本遊戲支援繁體中文（台灣）</span>
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          disabled={switching}
+          onClick={() => { void switchToTraditionalChinese(); }}
+        >
+          {switching ? '切換中…' : '切換至繁體中文'}
+        </Button>
+        {failed && (
+          <p role="alert" className="w-full text-sm text-destructive">
+            無法切換語言，請稍後再試。
+          </p>
+        )}
+      </div>
+    </aside>
+  );
+};
+
+const HomePage = () => {`, 'homepage component declaration');
+    homepage = replaceOne(homepage, '      <main>',
+      '      <main>\n        <HomeTraditionalChineseNotice />', 'homepage notice position');
+    stage(homepageFile, homepage);
+    console.log('zh-TW: optional homepage notice added.');
+  } else {
+    console.log('zh-TW: optional homepage notice already present.');
+  }
+} catch (error) {
+  // A future upstream homepage redesign must not block the language pack.
+  // No homepage changes are staged unless all notice anchors matched.
+  console.warn('zh-TW: optional homepage notice skipped; review the homepage patch.', error.message);
+}
+
 // All source anchors have matched. Only now modify the disposable checkout.
 for (const [file, contents] of staged) {
   fs.mkdirSync(path.dirname(file), { recursive: true });

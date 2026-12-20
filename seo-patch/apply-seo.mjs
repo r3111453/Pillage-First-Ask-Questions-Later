@@ -44,5 +44,7 @@ if(process.argv[2]==='--prepare') {
   const dir=new URL('./',import.meta.url);
   for(const e of fs.readdirSync(dir,{withFileTypes:true}))if(e.isFile()&&/^google[a-f0-9]+\.html$/i.test(e.name))fs.copyFileSync(new URL(e.name,dir),path.join(root,e.name));
   if(!fs.existsSync(path.join(root,'google0f18e2f7c1f2e7e7.html')))throw new Error('Missing Google verification file');
+  fs.copyFileSync(new URL('./donate.html',import.meta.url),path.join(root,'donate.html'));
+  console.log('Donation page copied.');
   console.log('SEO complete.');
 }

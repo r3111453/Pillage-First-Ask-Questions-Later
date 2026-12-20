@@ -242,6 +242,15 @@ const HomeTraditionalChineseNotice = () => {
         )}
         <p className="text-sm text-muted-foreground">
           <a
+            href="https://r3111453.github.io/Pillage-First-Ask-Questions-Later/about.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-4 hover:text-foreground"
+          >
+            繁中遊玩指南
+          </a>
+          {' ・ '}
+          <a
             href="https://r3111453.github.io/Pillage-First-Ask-Questions-Later/donate.html"
             target="_blank"
             rel="noopener noreferrer"

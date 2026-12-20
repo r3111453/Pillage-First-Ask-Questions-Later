@@ -46,5 +46,7 @@ if(process.argv[2]==='--prepare') {
   if(!fs.existsSync(path.join(root,'google0f18e2f7c1f2e7e7.html')))throw new Error('Missing Google verification file');
   fs.copyFileSync(new URL('./donate.html',import.meta.url),path.join(root,'donate.html'));
   console.log('Donation page copied.');
+  fs.copyFileSync(new URL('./about.html',import.meta.url),path.join(root,'about.html'));
+  console.log('Traditional Chinese player guide copied.');
   console.log('SEO complete.');
 }

@@ -1,0 +1,96 @@
+/* Only the two village boards. Keep the full board in document flow when
+   the browser toolbar or landscape orientation leaves little vertical room. */
+@media (max-width: 1023px) {
+  main:has(> div > div > [data-building-field-id]) {
+    height: auto;
+    max-height: none;
+    min-height: calc(100dvh - 7rem);
+    padding-block: 0.25rem calc(8rem + max(2rem, env(safe-area-inset-bottom)));
+  }
+
+  /* Coordinates span 14%..86% of the original board. Preserve its height
+     for finger spacing, while fitting both outer columns on narrow screens. */
+  main > div:has(> div > [data-building-field-id]) {
+    min-width: 0;
+    width: clamp(100%, 117%, 460px);
+    min-height: 300px;
+    flex: none;
+  }
+
+  /* Movement alerts should not cover fields while troops are travelling. */
+  html[class*="skin-variant-"] aside.fixed.left-safe:is(.top-25, .top-29) {
+    position: static;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  main [data-building-field-id] {
+    touch-action: manipulation;
+  }
+
+  html[class*="skin-variant-"] aside.fixed.left-safe:has(button[aria-expanded]) {
+    max-height: calc(100dvh - 7rem);
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  main a[data-building-field-id] {
+    width: clamp(36px, 11vw, 48px);
+  }
+
+  /* Keep the three central buttons and the four common side actions in
+     reach. Extra links remain available by swiping the original nav. */
+  header.fixed.bottom-0 > nav > ul {
+    gap: 4px;
+    padding-inline: 4px;
+  }
+
+  header.fixed.bottom-0 nav span[data-tooltip-id] {
+    padding-inline: clamp(6px, 2.5vw - 2px, 9px);
+  }
+
+  header.fixed.bottom-0 nav a.rounded-full {
+    width: clamp(46px, 14vw, 56px);
+    height: clamp(46px, 14vw, 56px);
+  }
+
+  header.fixed.bottom-0 nav a.rounded-full > span {
+    width: calc(100% - 8px);
+    height: calc(100% - 8px);
+  }
+}
+
+/* On short phones and in landscape, let the entire page scroll. Put the
+   queue and troops below the board so they cannot intercept field taps. */
+@media (max-width: 1023px) and (max-height: 590px) {
+  main:has(> div > div > [data-building-field-id]) {
+    min-height: 0;
+    padding-bottom: 0.5rem;
+  }
+
+  main > div:has(> div > [data-building-field-id]) {
+    min-height: clamp(268px, 80vw, 300px);
+  }
+
+  html[class*="skin-variant-"] header.fixed.bottom-0 {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+
+  html[class*="skin-variant-"] aside.fixed.left-safe:has(button[aria-expanded]),
+  html[class*="skin-variant-"] aside.fixed.right-safe {
+    display: inline-flex;
+    position: static;
+    vertical-align: top;
+    max-height: none;
+    margin-bottom: calc(6rem + env(safe-area-inset-bottom));
+  }
+
+  html[class*="skin-variant-"] aside.fixed.left-safe:has(button[aria-expanded]) {
+    max-width: calc(100% - 3.5rem);
+  }
+
+  html[class*="skin-variant-"] aside.fixed.right-safe {
+    float: right;
+  }
+}

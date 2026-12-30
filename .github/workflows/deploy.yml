@@ -63,6 +63,9 @@ jobs:
       - name: Prepare independent SEO metadata
         run: node seo-patch/apply-seo.mjs --prepare
 
+      - name: Prepare Android browser compatibility
+        run: node android-patch/prepare.mjs
+
       - name: Build original game
         run: |
           set -o pipefail

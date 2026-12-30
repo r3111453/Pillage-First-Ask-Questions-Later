@@ -73,5 +73,13 @@ patch(exporter, '      const exportedDb = await opfsSahPool.exportFile(`/${serve
       }
       const exportedDb = await opfsSahPool.exportFile(path);`);
 
+// Only instrument the public home route in the disposable build checkout.
+const home = app + '/(public)/(index)/page.tsx';
+if (Date.now() < Date.parse('2027-01-30T13:02:00+08:00')) {
+  patch(home, 'const HomePage = () => {',
+    "import { DownloadNotice } from '../../../../../android-patch/DownloadNotice';\n\nconst HomePage = () => {");
+  patch(home, '      <main>', '      <main>\n        <DownloadNotice />');
+}
+
 for (const [file, content] of staged) writeFileSync(file, content);
 console.log('Applied Android browser compatibility to', staged.size, 'build inputs.');
